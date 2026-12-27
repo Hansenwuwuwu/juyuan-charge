@@ -1,6 +1,5 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="橘园快查"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d171a" media="(prefers-color-scheme: dark)"><title>橘园快查 · 34 号箱</title><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><style>
-:root{color-scheme:light dark;--bg:#f3f6f5;--paper:#fff;--ink:#122c31;--dim:#54676b;--edge:#e1e9e7;--green:#00684c;--mint:#dcf6e9;--amber:#914c04;--cream:#fff1db;--red:#ad2e2e;--muted:#e8eeed;--lift:0 2px 6px #152e2907;--hero:#11383a;--accent:#f89530;--highlight:#f6faf9}
-@media(prefers-color-scheme:dark){:root{--bg:#0d171a;--ink:#f3f9fa;--paper:#17252a;--edge:#2b3a40;--dim:#adc1c7;--green:#82edb5;--mint:#123f35;--amber:#ffbf71;--cream:#392c20;--red:#ff9f93;--muted:#26363b;--hero:#143a39;--accent:#ffae52;--highlight:#1b2c31}}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="橘园快查"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="only light"><title>橘园快查 · 34 号箱</title><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><style>
+:root{color-scheme:only light;--bg:#f3f6f5;--paper:#fff;--ink:#122c31;--dim:#54676b;--edge:#e1e9e7;--green:#00684c;--mint:#dcf6e9;--amber:#914c04;--cream:#fff1db;--red:#ad2e2e;--muted:#e8eeed;--lift:0 2px 6px #152e2907;--hero:#11383a;--accent:#f89530;--highlight:#f6faf9}
 *{box-sizing:border-box}body{margin:0;font:16px/1.48 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 button,a{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}button{background:none;padding:0;border:0}button:active{opacity:.68}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}button:disabled{opacity:.6;cursor:wait}
 h1,h2,p{margin:0}a{color:var(--green);text-underline-offset:3px}svg{vertical-align:middle;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}small,.hint,footer{font-size:14px;color:var(--dim)}
@@ -33,6 +32,19 @@ dialog{position:fixed;color:var(--ink);margin:auto;width:min(430px,94vw);padding
 main{max-width:500px} .switch{font-size:22px;min-height:36px}.cap{font-size:14px;padding:0 3px}.cap a{text-decoration:none}.stamps{margin:8px 0 3px}#timer{width:auto!important}#live{width:100%;height:350px;max-width:100%;margin-top:0;position:relative;background:#fff}#live iframe{position:absolute;left:0;top:0;background:white;width:750px;border:0;height:1200px;display:block;pointer-events:none;transform-origin:0 0;transform:scale(var(--scale,.45))}
 #live:empty:after{content:'正在打开中网充…';position:absolute;inset:20px 0;text-align:center;color:#485963}
 #sorted .card{margin-top:0}[hidden]{display:none!important}.hero{margin-bottom:9px}.score strong{font-size:36px}.score span{font-size:13px}.stamps{font-size:13px}.faded{opacity:.6}.rule{color:var(--dim);background:var(--highlight)}
+#review>summary{justify-content:flex-start;gap:8px;font-size:15px;color:var(--ink)}
+#review>summary .verify{display:flex;align-items:center;gap:7px;font-weight:650}
+.verify svg{color:#da5b08;width:18px}
+#reviewNum{margin-left:auto;font-size:14px;color:var(--dim);font-weight:500}
+#review #embedded{padding:0 12px 10px}
+#review #track{margin:0 0 7px}
+#review .hint{padding:0;font-size:13px}
+#review .cap{margin:0 0 6px}
+#review summary:after{margin-left:1px}
+#review:not([open]){background:#fff8ee;border:0;border-radius:12px;margin:9px 0 10px;padding:0 10px}
+.sourceAbout{color:var(--dim);font-size:13px;padding:5px 3px}
+#timer{width:auto!important}
+#warning:empty{display:none}
 nav{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:var(--muted);border-radius:13px;margin:5px 0 11px}
 nav>*{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:10px;color:var(--dim);text-decoration:none;font-size:15px;font-weight:600}
 nav [aria-current]{color:var(--green);background:var(--paper);box-shadow:0 1px 4px #193a3620;font-weight:740}
@@ -40,190 +52,183 @@ nav svg{width:17px;height:17px}main{max-width:500px}
 #campusLayer{position:fixed;inset:0;width:100%;height:100%;min-height:100dvh;background:var(--bg);border:none;z-index:50}
 
 
-:root{
-  --paper:#fff;--ink:#122e2d;--dim:#526964;--edge:#dee7e3;--muted:#e7eeeb;
-  --green:#066849;--mint:#dff5e9;--cream:#fff2dd;--amber:#884604;
-  --accent:#ffb052;--highlight:#f6f9f7;--hero:#103b37;
-  --lift:0 2px 3px #0b302509,0 8px 24px #0b302504;
-  --radius:18px;--gutter:17px;--rail:#0b302e;--spot:#28674e;
-  --navtext:#c0d8d0;--headerline:#fffaef21;--onhero:#fffefa;
+:root {
+  color-scheme:only light;
+  --bg:#fff;--paper:#fff;--ink:#17181b;--dim:#62656c;--edge:#e9e9eb;
+  --muted:#f3f3f5;--highlight:#f7f7f8;--accent:#ef761b;--amber:#a84a09;
+  --cream:#fff5e9;--green:#11704e;--mint:#eaf8f0;--red:#b73533;
+  --hero:#fff;--lift:none;--radius:13px;--gutter:14px;
 }
-@media(prefers-color-scheme:dark){
-  :root{
-    --paper:#172526;--ink:#eff7f3;--dim:#a9c0bc;--edge:#2b3d3e;--muted:#263739;
-    --green:#90e9b8;--mint:#153d33;--cream:#392d1f;--amber:#ffbf74;
-    --highlight:#1b2c2c;--rail:#10332f;--spot:#215a46;--lift:0 3px 12px #020b0c1c;
+html{background:#fff;scroll-padding-top:10px}
+body,button,a{font-variant-numeric:tabular-nums lining-nums}
+body{background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:516px;padding:calc(env(safe-area-inset-top) + 4px) 17px calc(env(safe-area-inset-bottom) + 25px)}
+main>header{min-height:51px;margin-bottom:6px}
+a,.action,.active{color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.brand{font-size:19px;font-weight:780;gap:7px;letter-spacing:.015em}
+.brand small{padding-left:9px;margin-left:2px;border-color:#dddde0;font-size:12px;line-height:1.18;letter-spacing:0}
+.brand svg{width:33px;height:33px}
+.brand svg rect{fill:#fff3e4}
+.brand svg path:nth-of-type(1){fill:#4d453d}
+.brand svg path:nth-of-type(2){fill:#736358}
+.brand svg path:nth-of-type(3){fill:#ff9c29}
+.brand svg path:nth-of-type(4){fill:#f6710d}
+.brand svg path:nth-of-type(5){fill:#fff}
+#refresh{position:relative;isolation:isolate;color:var(--ink);padding:0 10px;gap:5px;min-height:44px}
+#refresh::before{content:"";position:absolute;inset:6px 0;background:#fff;border:1px solid #e2e2e5;border-radius:18px;z-index:-1}
+#refresh svg{stroke-width:2;width:16px;height:16px}
+nav{padding:3px;gap:2px;margin:0;background:var(--muted);border-radius:14px}
+nav>a{min-height:41px;border-radius:11px;font-size:15px;font-weight:550;color:#62636b;text-decoration:none}
+nav a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #14141714,0 0 0 .5px #1414170a;font-weight:700;cursor:default}
+nav a[aria-current] svg{stroke-width:2.2;color:#d85c07}
+nav a[aria-current]#goBox svg{fill:#ff9a31}
+nav a:active{opacity:.7}
+.hero{
+  padding:15px 2px 10px;gap:6px;background:#fff;color:var(--ink);
+  margin:0;border:0;box-shadow:none;border-radius:0;overflow:visible
+}
+.hero .trace,.hero::after{display:none}
+.hero>div:first-child{min-width:0}
+.hero h1{font-size:inherit}
+.hero .switch{color:var(--ink);font-size:24px;letter-spacing:-.02em;line-height:1.3;font-weight:740}
+.hero h1.switch{min-height:40px}
+.hero button.switch{min-height:44px;gap:6px}
+.hero button.switch svg{width:21px;height:21px;color:#34353a;background:#f2f2f4;border-radius:50%;padding:2px}
+.campus,.sub{color:var(--dim);font-size:13px;line-height:1.45;letter-spacing:0}
+.campus svg{stroke-width:2;color:#d75b09}
+.hero .score{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:78px;color:var(--ink)}
+.hero .score strong{font:720 43px/1.04 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hero .score span{color:var(--dim);font-size:13px;font-weight:550}
+.hero #countdown{font-size:32px;letter-spacing:-.02em}
+.hero #countdown+span{font-size:12px}
+.hero #countdown::after{content:"";position:absolute;top:50%;left:50%;width:76px;height:76px;border-radius:50%;border:2px solid #ffe2c7;transform:translate(-50%,-50%);z-index:-1}
+@supports (background:conic-gradient(red,blue)) and (-webkit-mask:radial-gradient(red,blue)){
+  .hero #countdown::after{
+    border:0;background:conic-gradient(#f98723 var(--progress,360deg),#f0f0f2 0);
+    -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px));
+    mask:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px))
   }
 }
-html{scroll-padding-top:10px}
-body,button,a{font-variant-numeric:tabular-nums lining-nums}
-body{-webkit-font-smoothing:antialiased}
-main{max-width:512px;padding-top:calc(env(safe-area-inset-top) + 4px)}
-main>header{min-height:53px;margin-bottom:4px}
-.brand{font-size:19px;font-weight:800;letter-spacing:.015em;gap:8px}
-.brand svg{width:34px;height:34px}
-.brand small{line-height:1.2;font-size:12px;font-weight:500;letter-spacing:0}
-#refresh{position:relative;isolation:isolate;gap:5px;justify-content:center;min-width:72px;padding:0 8px;color:var(--ink)}
-#refresh::before{
-  content:"";position:absolute;inset:5px 0;z-index:-1;border-radius:12px;
-  background:var(--paper);border:1px solid var(--edge);box-shadow:var(--lift)
-}
-#refresh svg{color:var(--green);stroke-width:2.1}
-nav{
-  position:relative;overflow:hidden;background:var(--rail);margin:0;gap:0;
-  padding:0 7px;border-radius:21px 21px 0 0
-}
-nav>*{position:relative;gap:7px;min-height:46px;border-radius:0;color:var(--navtext);font-weight:550}
-nav a[aria-current]{color:var(--onhero);background:transparent;box-shadow:none;font-weight:700;cursor:default}
-nav a[aria-current] svg{color:var(--accent);stroke-width:2.25}
-nav a[aria-current]::after{
-  content:"";position:absolute;left:50%;bottom:0;width:82px;height:3px;
-  transform:translateX(-50%);background:var(--accent);border-radius:3px 3px 0 0
-}
-nav a:focus-visible,.hero button:focus-visible{outline:2px solid #ffe3be;outline-offset:-3px}
-nav a:not([aria-current]):active{background:#fafbf718}
-.hero{
-  margin:0 0 8px;border-radius:0 0 21px 21px;padding:12px 19px 15px;
-  background:radial-gradient(ellipse 57% 155% at 96% 102%,var(--spot),transparent 97%),
-             linear-gradient(110deg,var(--rail),var(--hero));
-  box-shadow:inset 0 1px 0 var(--headerline),0 6px 14px #112f310a
-}
-.hero::after{
-  content:"";position:absolute;right:-1px;bottom:-1px;width:45%;height:100%;
-  pointer-events:none;opacity:.3; background:radial-gradient(circle,#d5f5db66 .7px,transparent .95px) 0 0/9px 9px;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)
-}
-.hero h1{font-size:inherit}
-.hero .switch{color:var(--onhero);letter-spacing:.01em;font-weight:720;font-size:23px}
-.hero h1.switch{min-height:41px}
-.hero button.switch{min-height:44px}
-.hero button.switch svg{border-radius:50%;background:#fdfdfd19;color:#fff2d2;width:20px;height:20px;padding:2px}
-.campus,.sub{font-weight:450;color:#c6dfd6;font-size:13px}
-.campus svg{color:#ffd19a}
-.trace{width:19%;right:25%;opacity:.58;height:80%}
-.trace g{stroke:#86b8aa;stroke-width:1.6}
-.hero .score{
-  position:relative;z-index:1;min-width:77px;isolation:isolate;display:flex;
-  flex-direction:column;gap:3px;align-items:center;justify-content:center;padding:0 3px
-}
-.hero .score strong{font:730 43px/1.04 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;color:#adf5c3;font-variant-numeric:tabular-nums}
-.hero .score span{font-size:13px;font-weight:600;color:#e4f7eb}
-.hero #countdown{color:#ffcd88;font-size:36px;letter-spacing:-.025em}
-.hero #countdown::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:77px;height:77px;transform:translate(-50%,-50%);border:1px solid #ffe3b83b;border-radius:50%;background:#0e2a2929}
-main>.stamps{padding:1px 4px;margin:0;min-height:22px;color:var(--dim);font-size:13px;line-height:1.45}
-#checked{font-weight:550;color:var(--dim)}
-#timer{color:var(--dim)}
-#warning:empty{display:none}
-.warn{padding:6px 10px;border-radius:9px;background:var(--cream);margin-top:6px;line-height:1.5}
-.tools,.cap{margin:6px 0 4px;min-height:44px}
-.tabs{gap:5px}
-.tabs button{position:relative;isolation:isolate;gap:5px;border:0;padding:0 11px;font-size:14px;min-height:44px}
-.tabs button[aria-pressed=true]{color:var(--green);border:0;font-weight:700}
-.tabs button[aria-pressed=true]::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--mint);border-radius:11px}
-#all,#manage,#original{padding:0 2px 0 6px;white-space:nowrap}
-.cap{padding:0 4px;font-size:14px}
+main>.stamps{padding:0 2px 10px;margin:0;line-height:1.45;font-size:13px;color:var(--dim);border-bottom:1px solid var(--edge);flex-wrap:wrap;gap:3px 6px}
+#checked,#timer{font-weight:450;color:var(--dim)}
+#timer:empty,#warning:empty,#scope:empty{display:none}
+#warning{font-size:13px;color:var(--amber)}
+.warn{padding:7px 10px;margin:7px 0 2px;background:var(--cream);color:var(--amber);border-radius:8px;line-height:1.55}
+.tools,.cap{gap:8px;min-height:44px;margin:4px 0 5px}
+.tabs{gap:16px}
+.tabs button{position:relative;display:flex;gap:5px;padding:0 2px;min-height:44px;color:var(--dim);border:0;font-weight:500;font-size:14px}
+.tabs button[aria-pressed=true]{font-weight:700;color:var(--ink)}
+.tabs button[aria-pressed=true] svg{color:#ce5609}
+.tabs button[aria-pressed=true]::after{content:"";height:3px;width:25px;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);border-radius:2px;background:var(--accent)}
+.cap{padding:0 2px;font-size:14px}
 .cap b{font-weight:650}
-.card,details{border-radius:var(--radius);box-shadow:var(--lift)}
-.card{margin-top:0}
-.head,.row{grid-template-columns:32% 25% 43%;padding-inline:var(--gutter)}
-.head{min-height:35px;font-weight:500;letter-spacing:.03em}
-.row{position:relative;min-height:52px;border:0}
+#all,#manage,#original,#zoom{color:#414247;min-height:44px;font-size:14px;padding:0 2px 0 5px;white-space:nowrap}
+#all svg{color:#75767c}
+#manage,#original{color:var(--amber);font-weight:600}
+select{box-sizing:border-box;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid #dfdfe3;border-radius:11px;font:inherit}
+.card,details{background:#fff;box-shadow:none;overflow:visible;border:0;border-radius:0}
+.card,#sorted .card{margin:0 0 7px}
+.head,.row{padding-inline:var(--gutter);grid-template-columns:31% 26% 43%}
+.head,.caption{border-radius:10px;min-height:35px;background:#f5f5f6;color:var(--dim);font-size:13px;font-weight:550}
+.head{letter-spacing:.02em}
+.head span:last-child{padding-right:2px}
+.row{position:relative;min-height:52px;border:0;background:#fff}
 .row::before{content:"";position:absolute;inset:0 var(--gutter) auto;height:1px;background:var(--edge)}
 .head+.row::before,.rule+.row::before{display:none}
-.row .number{gap:5px;color:var(--dim);font-size:14px;font-weight:450}
-.row .number b,.row .number strong{color:var(--ink);font-size:22px;font-weight:670;letter-spacing:-.02em}
+.row .number{font-size:14px;font-weight:450;gap:5px;color:var(--dim)}
+.row .number b,.row .number strong,.row.available .number strong{font-size:22px;line-height:1.25;color:var(--ink);letter-spacing:-.025em;font-weight:680}
 .row .number:nth-child(2)::before{content:none}
-.row.available .number strong{color:var(--green);font-weight:750;font-size:23px}
-.row.available{background:linear-gradient(90deg,var(--paper) 50%,var(--highlight))}
-.row.available:active{background:var(--mint);opacity:1}
-.row .tag{background:transparent;color:var(--green);padding:0 1px;gap:6px;font-size:15px;font-weight:650}
-.row .tag svg{width:17px;height:17px;padding:2px}
-.row .when{gap:2px;font-size:14px;line-height:1.35;padding:8px 0}
-.row .when b{color:var(--ink);font-weight:650;font-size:16px}
+.row:active,.group:active,.choice:active{background:#f6f6f7;opacity:1}
+.row .tag{background:none;color:var(--green);padding:0 1px;font-size:15px;font-weight:620;gap:6px}
+.row .tag svg{width:16px;height:16px;background:#1b9267;color:#fff;padding:2px}
+.row .when{gap:2px;line-height:1.35;padding:8px 0}
+.row .when b{color:#27282d;font-size:16px;font-weight:630}
 .row .when small{color:var(--dim);font-size:13px}
-.rule{display:flex;align-items:center;gap:7px;padding:8px var(--gutter);background:var(--cream);color:var(--amber);font-size:13px;font-weight:600}
-.rule::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.rule+.busy .when b{color:var(--amber);font-weight:750}
-.caption,.group,.foot{padding-inline:var(--gutter)}
-.caption{background:var(--highlight);font-size:14px}
-.group{padding-block:9px;gap:10px}
-.group b{font-size:16px}
-.chips span{padding:4px 8px;border-radius:8px;font-weight:650}
-.foot{color:var(--dim);background:var(--highlight);font-size:13px}
-#embedded{margin-top:10px}
-#embedded .cap{margin:0;border:1px solid var(--edge);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;background:var(--paper);padding:1px 13px}
-#original{display:inline-flex;align-items:center;gap:6px}
-#original::after{
-  content:"";width:12px;height:12px;background:linear-gradient(currentColor,currentColor) top right/10px 1.5px no-repeat,
-  linear-gradient(currentColor,currentColor) top right/1.5px 10px no-repeat,
-  linear-gradient(135deg,transparent 44%,currentColor 45% 54%,transparent 55%)
-}
-#embedded #live{border-radius:0 0 var(--radius) var(--radius);margin:0 0 10px;box-shadow:var(--lift)}
-#embedded>.hint,#sorted>.hint{padding-inline:5px}
-details{margin:10px 0}
-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;list-style:none;padding:11px var(--gutter)}
+.rule{background:var(--highlight);font-size:13px;color:#565960;padding:9px var(--gutter);border-radius:10px;font-weight:550}
+.rule+.busy .when b{color:var(--amber);font-weight:700}
+.empty{border:none;color:var(--dim);padding:16px 6px}
+.foot{background:none;padding:10px 2px;color:var(--dim);border-top:1px solid var(--edge)}
+.caption,.group{padding-inline:var(--gutter)}
+.caption{padding-block:9px}
+.caption small{font-size:13px}
+.group{padding-block:9px;gap:9px}
+.caption+.group{border:0}
+.group b{font-weight:650}
+.chips span{font-size:15px;background:#f1f8f4;color:var(--green);border-radius:7px;padding:4px 8px}
+.note{padding:0 2px 8px}
+.note a{color:var(--amber)}
+#embedded .cap{gap:12px}
+#embedded .cap b{margin-right:auto}
+#zoom{min-width:46px;justify-content:center;position:relative}
+#zoom::before{content:"";width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;box-sizing:border-box}
+#zoom::after{content:"";position:absolute;top:26px;left:10px;width:5px;height:1.6px;transform:rotate(45deg);background:currentColor}
+#track{overflow-x:auto;overflow-y:hidden;border-radius:12px;border:1px solid var(--edge);margin:0 0 10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#embedded #live{max-width:none;overflow:hidden;margin:0;border-radius:0;box-shadow:none;background:#fff}
+#live iframe{transform:scale(var(--scale,.45)) translateY(-162px)}
+#panHint{color:var(--ink);font-weight:600;margin-bottom:5px}
+#embedded>.hint,#sorted>.hint{padding-inline:2px;line-height:1.65}
+#embedded .hint b{color:var(--ink)}
+#embedded .tip{font-size:12px;margin-top:2px}
+details{margin:0;border-top:1px solid var(--edge)}
+main>details:first-of-type{margin-top:11px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:49px;list-style:none;padding:10px 3px;font-weight:570}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:7px;height:7px;flex-shrink:0;transform:translateY(-1px) rotate(45deg);border:solid var(--dim);border-width:0 1.5px 1.5px 0;margin-right:3px}
+summary::after{content:"";width:7px;height:7px;flex-shrink:0;transform:translateY(-1px) rotate(45deg);border:solid #787a80;border-width:0 1.5px 1.5px 0;margin-right:5px}
 details[open] summary::after{transform:translateY(1px) rotate(225deg)}
-details p,.source{line-height:1.7;padding-inline:var(--gutter)}
-dialog{border-radius:22px;padding:18px;box-shadow:0 16px 65px #00191530}
-dialog::backdrop{background:#051c20a8}
-.close{position:relative;isolation:isolate;background:none;color:var(--dim)}
-.close::before{content:"";position:absolute;inset:5px;z-index:-1;background:var(--muted);border-radius:50%}
-.wrap button{min-height:44px}
-.socket{min-height:63px;border-radius:12px}
-.socket b{font-size:20px}
+details p,.source{line-height:1.7;padding-inline:3px}
+footer{border-top:1px solid var(--edge);padding:13px 0;gap:16px}
+footer a{color:var(--dim)}
+dialog{border-radius:23px;padding:18px;border:0;box-shadow:0 18px 66px #11121926}
+dialog::backdrop{background:#17181b54}
+dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
+.close{background:none;color:#53545a;position:relative;isolation:isolate}
+.close::before{content:"";position:absolute;inset:5px;background:var(--muted);border-radius:50%;z-index:-1}
+.choice{min-height:49px;font-size:15px;padding-inline:2px}
+.choice span{font-weight:600;color:var(--ink)}
+.choice.active{color:var(--amber)}
+.choice.active::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.wrap button{min-height:44px;font-weight:600}
+.socket{min-height:63px;border-radius:11px}
+.socket b{font-size:20px;color:var(--ink)}
+.socket.free b,.socket.fault b,.socket.off b{color:inherit}
 @media(max-width:375px){
-  :root{--gutter:13px}
-  main>header{min-height:49px}
-  .brand{gap:6px;font-size:18px}
-  .brand small{font-size:12px;padding-left:6px}
+  :root{--gutter:11px}
+  main{padding-inline:13px}
+  main>header{min-height:48px;margin-bottom:4px}
+  .brand{font-size:18px;gap:6px}
   .brand svg{width:31px;height:31px}
-  #refresh{min-width:65px;padding-inline:6px}
-  .hero{padding:11px 14px 13px}
-  .hero .switch{font-size:20px}
-  .hero .score{min-width:70px}
+  .brand small{font-size:12px;padding-left:6px}
+  #refresh{padding-inline:7px}
+  .hero{padding:13px 2px 9px}
+  .hero .switch{font-size:21px}
+  .hero .score{min-width:73px}
   .hero .score strong{font-size:38px}
+  .hero #countdown{font-size:30px}
   .hero #countdown::after{width:71px;height:71px}
-  .trace{width:15%;right:26%;opacity:.45}
   .row .when b,.row .tag{font-size:14px}
   .row .when small{font-size:12px}
-  .row .number{gap:3px;font-size:13px}
-  .row .number b,.row .number strong{font-size:20px}
-  .tabs button{padding-inline:8px}
+  .row .number{font-size:13px;gap:3px}
+  .row .number b,.row .number strong,.row.available .number strong{font-size:21px}
+  .tabs{gap:11px}
   .cap{font-size:13px}
 }
 @media(max-width:350px){
-  .brand small,.trace{display:none}
-  .stamps,#timer,#checked{font-size:12px}
-  .head,.row{grid-template-columns:32% 22% 46%}
+  .brand small{display:none}
+  main>.stamps,#checked,#timer{font-size:12px}
   .hero .switch{font-size:19px}
-  .cap{gap:1px}
+  .head,.row{grid-template-columns:31% 22% 47%}
+  .tabs{gap:6px}
+  .tabs button,#all,#manage{font-size:13px}
+  .cap{gap:2px}
 }
-@media(hover:hover){.row.available:hover,.tabs button:hover{background:var(--highlight)}nav a[href]:hover{color:#fff}}
+@media(hover:hover){
+  nav a[href]:hover,.tabs button:hover,.choice:hover{color:var(--ink)}
+  .row:hover,.group:hover,.choice:hover{background:var(--highlight)}
+}
 @media(prefers-reduced-motion:no-preference){
-  .row,.group,.tabs button,nav>a,.action{transition:background-color .14s,color .14s,opacity .14s}
+  .row,.group,nav a,.tabs button,.action{transition:background-color .14s,color .14s,opacity .14s}
   summary::after{transition:transform .16s}
-}
-
-#embedded .cap{gap:12px}
-#embedded .cap b{margin-right:auto}
-#zoom{min-width:46px;justify-content:center}
-#zoom::before{content:"";width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;box-sizing:border-box}
-#zoom{position:relative}
-#zoom::after{content:"";position:absolute;top:26px;left:10px;width:5px;height:1.6px;transform:rotate(45deg);background:currentColor}
-#track{overflow-x:auto;overflow-y:hidden;border-radius:0 0 var(--radius) var(--radius);margin:0 0 10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-#embedded #live{max-width:none;overflow:hidden;margin:0;border-radius:0;box-shadow:none}
-#live iframe{transform:scale(var(--scale,.45)) translateY(-162px)}
-#panHint{color:var(--green);font-weight:600;margin-bottom:5px}
-#embedded .hint{line-height:1.65}
-#embedded .hint b{color:var(--ink)}
-#embedded .tip{font-size:12px;margin-top:2px}
-@media(prefers-color-scheme:dark){
-  #live iframe{filter:invert(1) hue-rotate(204deg) brightness(1.96) contrast(.87)}
-  #live{background:var(--paper)}
-}
-@supports (background:conic-gradient(red,blue)) and (-webkit-mask:radial-gradient(red,blue)){
-  .hero #countdown::after{border:0;background:conic-gradient(#ffd294 var(--progress,360deg),#cfedd62b 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px))}
 }</style></head><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="reload" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-1.6 7M21 4v6h-6"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke-width="2.5"/></symbol><symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol></defs></svg><main><header class="line"><div class="brand"><svg aria-hidden="true" viewBox="0 0 128 128"><rect rx="31" width="128" height="128" fill="#112f32"/><path d="M66 32C68 18 81 12 98 17C92 31 80 36 66 32Z" fill="#9be8ae"/><path d="M59 31C46 32 38 27 34 17C46 16 56 20 59 31Z" fill="#42cf91"/><path d="M64 38C82 33 105 39 108 66C111 88 94 110 64 110C34 110 17 88 20 66C23 39 46 33 64 38Z" fill="#ffad42"/><path d="M33 90C59 104 92 81 102 49C117 72 105 108 67 110C50 111 37 101 33 90Z" fill="#ff902a"/><path d="M66 47L42 76Q40 79 44 79H59L54 99Q53 102 56 100L87 67Q89 64 85 64H68L73 47Q74 44 70 44Q68 44 66 47Z" fill="#112f32"/></svg>
-橘园快查<small>电动自行车充电</small></div><button id="refresh" class="action"><svg><use href="#reload"/></svg>刷新</button></header><nav aria-label="查询范围"><a id="goBox" aria-current="page" role="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8L20 9h-8Z"/></svg>橘园直查</a><a id="goCampus" href="./campus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15 M15 6v15"/></svg>校区总览</a></nav><section class="hero line"><div><div class="campus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>东南大学 · 九龙湖校区</div><h1 class="switch">橘园北侧 · 34 号箱</h1><div class="sub">中网充直查 · 10 个插口</div></div><svg class="trace" viewBox="0 0 92 90" aria-hidden="true"><g stroke="#63918c" stroke-width="1.3"><path d="M3 76h10a7 7 0 0 0 7-7V28a12 12 0 1 1 24 0v35a12 12 0 1 0 24 0V47"/><path d="M61 29v5m14-5v5m-17 0h20m-18 0v4a8 8 0 0 0 16 0v-4"/></g></svg><div class="score" id="stat"><strong>34</strong><span>号箱</span></div></section><div class="line stamps"><span id="checked" role="status">正在查询…</span><span id="timer"></span></div><div id="warning" role="status"></div><section id="embedded" hidden><div class="line cap"><b>插口状态 · 只读</b><button type="button" id="zoom" aria-pressed="false" class="action">放大</button><a class="action" id="original" href="https://wx.jwnzn.com/njjwn/parseck.action?ck=3c4930da5b00&amp;pid=27" target="_blank" rel="noopener noreferrer">打开原页</a></div><div class="card" id="track"><div id="live"></div></div><div id="panHint" class="hint" hidden>左右滑动查看其他插口</div><div class="hint"><b>找“空闲”</b>，跳过故障口。全满时看最短倒计时。</div><div class="hint tip">如未显示，请点「打开原页」。</div></section><section id="sorted" hidden><div class="line cap"><b>空闲优先 · 预计结束从早到晚</b><button class="action" id="manage">管理插口</button></div><div class="card"><div id="results"></div><div id="excluded" class="hint foot"></div></div><div class="hint" id="stamp"></div></section><noscript>请在浏览器中打开或直接<a href="https://wx.jwnzn.com/njjwn/parseck.action?ck=3c4930da5b00&amp;pid=27">访问中网充 34 号箱</a>。</noscript><details><summary>刷新时间与数据来源</summary><p>进入页面或从后台切回时重新查询 34 号箱。停留期间每 30 秒查询一次，切到后台暂停。这里直连中网充。切换到「校区总览」才会读取地图，地图约 10 分钟更新一次。</p><p>充电结束后可能还没拔线，请以现场为准。</p></details></main><dialog id="panel"><div class="line"><h2>34 号箱 · 管理插口</h2><button class="close" aria-label="关闭" id="close">✕</button></div><div id="content"></div><p class="hint">点插口即可在本机隐藏，再点一次恢复。系统标记的故障口自动排除。</p></dialog><script>(()=>{"use strict";const t=t=>document.getElementById(t),e="function"==typeof window.chargeNative,n=e||!1,s="橘园北侧/34/",o="excluded-v1";let r=new Set;try{r=new Set(JSON.parse(localStorage.getItem(o)||"[]"))}catch(t){}const a=t=>String(t).padStart(2,"0");function i(t,e=!1){const n=new Date(t+288e5);return a(n.getUTCHours())+":"+a(n.getUTCMinutes())+(e?":"+a(n.getUTCSeconds()):"")}let d=null,c=0,l=!1,u=!1,p=Date.now(),f=!1;if(t("sorted").hidden=!n,t("embedded").hidden=n,!n){t("stat").innerHTML='<strong id="countdown">30</strong><span>秒后刷新</span>',t("timer").textContent="切回自动重查";const e=()=>{const e=t("live");e.style.setProperty("--scale",String(e.clientWidth/750)),e.style.height=542*e.clientWidth/750+2+"px"};let n=!1;t("zoom").onclick=()=>{n=!n,t("zoom").textContent=n?"还原":"放大",t("zoom").setAttribute("aria-pressed",String(n)),t("panHint").hidden=!n,t("live").style.width=n?"160%":"100%",t("track").scrollLeft=0,e()},e(),window.addEventListener("resize",e),"undefined"!=typeof ResizeObserver&&new ResizeObserver(e).observe(t("live"))}const m=()=>d&&Date.now()-d.stamp<6e4&&d.stamp<=Date.now()+3e4;function h(t,e){return'<button class="row '+(e?"busy":"available")+'" data-manage><span class="number"><b>34</b>号箱</span><span class="number"><strong>'+t+"</strong>口</span>"+(e?'<span class="when"><b>剩 '+function(t){const e=Math.max(0,Math.ceil((t-Date.now())/1e3)),n=Math.floor(e/3600);return a(n)+":"+a(Math.floor(e/60)%60)+":"+a(e%60)}(e)+"</b><small>"+function(t){const e=t=>Math.floor((t+288e5)/864e5),n=e(t)-e(Date.now());return(n<=0?"":1===n?"明天 ":n+" 天后 ")+i(t)}(e)+" 结束</small></span>":'<span class="tag"><svg aria-hidden="true"><use href="#check"/></svg>空闲</span>')+"</button>"}function w(){if(!m())return t("stat").innerHTML="<strong>—</strong><span>空闲口</span>",t("results").innerHTML='<div class="empty">'+(l?"正在读取插口状态…":"暂无有效状态，请重新查询")+"</div>",t("excluded").textContent="状态过期或不明的口不会推荐",t("manage").disabled=!0,t("stamp").textContent="",void(t("panel").open&&t("panel").close());const e=d.ports.filter((t=>!r.has(s+t.id))),n=function(t,e){const n={free:[],soon:[],fault:0,unknown:0,untimed:0};for(const{num:s,ports:o}of t){const t=[];for(const{id:r,status:a,end:i}of o)"free"===a?t.push(r):"fault"===a?n.fault++:"busy"!==a?n.unknown++:Number.isFinite(i)&&i>e?n.soon.push({num:s,id:r,end:i}):n.untimed++;t.length&&n.free.push({num:s,ids:t.sort(((t,e)=>t-e))})}return n.free.sort(((t,e)=>t.num-e.num)),n.soon.sort(((t,e)=>t.end-e.end||t.num-e.num||t.id-e.id)),n}([{num:34,ports:e}],Date.now()),o=n.free.length?n.free[0].ids:[];t("manage").disabled=!1,t("stat").innerHTML="<strong>"+o.length+"</strong><span>空闲口</span>";let a='<div class="head"><span>电箱</span><span>插口</span><span>状态</span></div>';a+=o.map((t=>h(t,null))).join("")||'<div class="empty">暂无可推荐的空闲口</div>',n.soon.length&&(a+='<div class="rule">充电中 · 预计最早结束优先</div>'+n.soon.map((t=>h(t.id,t.end))).join(""));const c=e.filter((t=>"busy"===t.status&&!(t.end>Date.now())));c.length&&(a+='<div class="foot hint">'+c.map((t=>t.id)).join("、")+" 口占用中，结束时间待确认</div>"),t("results").innerHTML!==a&&(t("results").innerHTML=a),t("excluded").textContent=["已排除 "+n.fault+" 个故障口",n.unknown?"状态未知 "+n.unknown+" 个":"",e.length<10?"手动隐藏 "+(10-e.length)+" 个":""].filter(Boolean).join(" · "),t("stamp").textContent="中网充数据时间 "+i(d.stamp,!0)+" · 倒计时结束后需确认已拔线",t("panel").open&&g()}function g(){m()&&(t("content").innerHTML='<div class="sockets">'+d.ports.map((t=>{const e=r.has(s+t.id)?"off":t.status;return'<button class="socket '+e+'" data-id="'+t.id+'"><b>'+t.id+"</b>"+{off:"已隐藏",free:"空闲",busy:t.end>Date.now()?i(t.end):"使用中",fault:"故障",unknown:"未知"}[e]+"</button>"})).join("")+"</div>",t("panel").open||t("panel").showModal())}function b(){const e=Math.max(0,Math.ceil((c+3e4-Date.now())/1e3));n?(t("timer").textContent=e+" 秒后刷新",w()):(t("countdown").textContent=String(e),t("stat").style.setProperty("--progress",e/30*360+"deg"))}async function v(){if(!l){l=!0,c=Date.now(),t("refresh").disabled=!0,t("checked").textContent="正在直查 34 号箱…",t("warning").innerHTML="",b();try{n?d=await async function(){const t=e?await window.chargeNative("station"):await async function(){const t=new AbortController,e=setTimeout((()=>t.abort()),12e3);try{const e=await fetch("/station?num=34",{cache:"no-store",credentials:"omit",signal:t.signal});if(!e.ok)throw Error("status");return await e.json()}finally{clearTimeout(e)}}();if(!t||!Array.isArray(t.ports)||10!==t.ports.length||!Number.isFinite(t.stamp)||Math.abs(Date.now()-t.stamp)>=6e4)throw Error("invalid");const n=new Set,s=t.ports.map((e=>{if(!Number.isInteger(e.id)||e.id<1||e.id>10||n.has(e.id))throw Error("socket");n.add(e.id);const s=["free","busy","fault"].includes(e.status)?e.status:"unknown",o="busy"===s&&Number.isFinite(e.end)&&e.end>t.stamp&&e.end<t.stamp+864e6?e.end:null;return{id:e.id,status:s,end:o}})).sort(((t,e)=>t.id-e.id));return{stamp:t.stamp,ports:s}}():await function(){const e=document.createElement("iframe");return e.title="中网充 34 号箱原页",e.tabIndex=-1,e.setAttribute("scrolling","no"),e.setAttribute("sandbox","allow-scripts allow-same-origin"),e.setAttribute("inert",""),e.referrerPolicy="no-referrer",e.src=t("original").href,new Promise(((n,s)=>{const o=setTimeout((()=>s(Error("timeout"))),14e3);e.onload=()=>{clearTimeout(o),n()},e.onerror=()=>{clearTimeout(o),s(Error("error"))},t("live").replaceChildren(e)}))}(),t("checked").textContent=n?"已查询 "+i(Date.now(),!0):"已请求原页 "+i(c,!0)}catch(e){d=null,t("checked").textContent="查询失败",t("warning").innerHTML='<p class="warn">暂未取得状态，请重试或<a href="'+t("original").href+'" target="_blank" rel="noopener noreferrer">直接打开中网充</a>。</p>'}finally{l=!1,t("refresh").disabled=!1,b(),f&&(f=!1,u||document.hidden||v())}}}function y(){u=!0}function k(){if(document.hidden)return;if(n||window.dispatchEvent?.(new Event("resize")),!u&&Date.now()-p<750)return;const t=u;u=!1,p=Date.now(),l?t&&(f=!0):v()}t("manage").onclick=g,t("close").onclick=()=>t("panel").close(),t("results").onclick=t=>{t.target.closest("[data-manage]")&&g()},t("content").onclick=e=>{const n=e.target.closest("[data-id]");if(!n)return;const a=s+n.dataset.id;r.has(a)?r.delete(a):r.add(a);try{localStorage.setItem(o,JSON.stringify([...r]))}catch(e){t("warning").textContent="隐藏设置仅本次有效"}w()},t("refresh").onclick=v,document.addEventListener("visibilitychange",(()=>document.hidden?y():k())),window.addEventListener("pagehide",y),window.addEventListener("pageshow",(t=>{t.persisted&&k()})),window.addEventListener("focus",k),window.addEventListener("online",(()=>{document.hidden||v()})),setInterval((()=>{document.hidden||u||(!l&&Date.now()-c>=3e4?v():b())}),1e3),v(),"serviceWorker"in navigator&&"https:"===location.protocol&&navigator.serviceWorker.register("./sw.js").catch((()=>{}))})();</script></body></html>
+橘园快查<small>电动自行车充电</small></div><button id="refresh" class="action"><svg><use href="#reload"/></svg>刷新</button></header><nav aria-label="查询范围"><a id="goBox" aria-current="page" role="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8L20 9h-8Z"/></svg>橘园直查</a><a id="goCampus" href="./campus.html?v=4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15 M15 6v15"/></svg>校区总览</a></nav><section class="hero line"><div><div class="campus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>东南大学 · 九龙湖校区</div><h1 class="switch" id="location">橘园北侧 · 34 号箱</h1><div class="sub" id="summary">1 台电箱 · 10 个插口</div></div><svg class="trace" viewBox="0 0 92 90" aria-hidden="true"><g stroke="#63918c" stroke-width="1.3"><path d="M3 76h10a7 7 0 0 0 7-7V28a12 12 0 1 1 24 0v35a12 12 0 1 0 24 0V47"/><path d="M61 29v5m14-5v5m-17 0h20m-18 0v4a8 8 0 0 0 16 0v-4"/></g></svg><div class="score" id="stat"><strong>—</strong><span>空闲口</span></div></section><div class="line stamps"><span id="checked" role="status">正在查询…</span><span id="stamp"></span></div><div id="warning" role="status"></div><div class="tools line"><div class="tabs" role="group" aria-label="列表排列方式"><button id="byPort" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.3M4 12h.3M4 19h.3"/></svg>按插口</button><button id="byBox" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>按电箱</button></div><button class="action" id="all">全部电箱<svg><use href="#chev"/></svg></button></div><section class="card" id="sorted"><div id="results"></div><div id="excluded" class="hint foot">故障及未知插口不参与推荐</div></section><details id="review" hidden><summary><span class="verify"><svg><use href="#time"/></svg>中网充实时核对</span><span id="reviewNum">34 号箱</span></summary><section id="embedded"><div class="line cap"><b>插口状态 · 只读</b><button type="button" id="zoom" aria-pressed="false" class="action">放大</button><a class="action" id="original" href="https://wx.jwnzn.com/njjwn/parseck.action?ck=3c4930da5b00&amp;pid=27" target="_blank" rel="noopener noreferrer">打开原页</a></div><div class="card" id="track"><div id="live"></div></div><div id="panHint" class="hint" hidden>左右滑动查看其他插口</div><div class="hint"><b>找“空闲”</b>，跳过故障口。全满时看最短倒计时。</div><div class="hint tip">如未显示，请点「打开原页」。</div></section></details><details id="other" hidden><summary id="more">占用中</summary><div id="unsorted"></div></details><div class="sourceAbout line"><span id="timer"></span><span id="origin"></span></div><noscript>请在浏览器中打开或直接<a href="https://wx.jwnzn.com/njjwn/parseck.action?ck=3c4930da5b00&amp;pid=27">访问中网充 34 号箱</a>。</noscript><details><summary>刷新时间与数据来源</summary><p id="about"></p><p>进入或切回页面时重查，前台每 30 秒查询一次，切到后台暂停。点任一行可隐藏坏口，再点一次恢复。充电结束后可能还没拔线，请以现场为准。</p></details></main><dialog id="panel"><div class="line"><h2 id="panelTitle">管理插口</h2><button class="close" aria-label="关闭" id="close">✕</button></div><div id="content"></div><p id="manageTip" class="hint">点插口可在本机隐藏，再点一次恢复。</p></dialog><script>(()=>{"use strict";const t=t=>document.getElementById(t),e="function"==typeof window.chargeNative,n=e||!1,o="excluded-v1";let s=new Set;try{s=new Set(JSON.parse(localStorage.getItem(o)||"[]"))}catch(t){}const r=t=>String(t).padStart(2,"0");function a(t,e=!1){const n=new Date(t+288e5);return r(n.getUTCHours())+":"+r(n.getUTCMinutes())+(e?":"+r(n.getUTCSeconds()):"")}function i(t){const e=Math.max(0,Math.ceil((t-Date.now())/1e3)),n=Math.floor(e/3600);return r(n)+":"+r(Math.floor(e/60)%60)+":"+r(e%60)}let l=null,c=0,u=!1,d=!1,p=Date.now(),m=!1;const f=[{num:34,size:10}],h=(t,e)=>"橘园北侧/"+t+"/"+e;let w="port",b=null,g="",y="";try{"box"===JSON.parse(localStorage.getItem("layout-2"))&&(w="box")}catch{}t("review").hidden=n,t("about").textContent=n?"列表直接查询中网充，空闲优先，其余按预计结束时间排序。倒计时结束后仍要等运营商确认空闲。":"列表取自校区地图，约 10 分钟更新一次。超过 13 分钟的状态不再推荐。中网充原页和列表同时加载。没有空口、地图过期或已满 5 分钟时，会自动展开原页核对。可在这里查看即时状态和倒计时，但浏览器不允许本站读取原页数据进行排序。",t("origin").textContent=n?"中网充直查":"校区地图约 10 分钟更新",t("summary").textContent=f.length+" 台电箱 · "+f.reduce(((t,e)=>t+e.size),0)+" 个插口",t("location").textContent=1===f.length?"橘园北侧 · "+f[0].num+" 号箱":"橘园北侧车棚";let v=!1,x=()=>{},k=0;function C(e){n||(e&&!v&&(t("review").open=!0),v=e)}if(!n){x=()=>{const e=t("live");e.clientWidth&&(e.style.setProperty("--scale",String(e.clientWidth/750)),e.style.height=542*e.clientWidth/750+2+"px")};let e=!1;t("zoom").onclick=()=>{e=!e,t("zoom").textContent=e?"还原":"放大",t("zoom").setAttribute("aria-pressed",String(e)),t("panHint").hidden=!e,t("live").style.width=e?"160%":"100%",t("track").scrollLeft=0,x()},t("review").ontoggle=()=>{t("review").open&&(x(),(!k||Date.now()-k>=3e4)&&H())},window.addEventListener("resize",x),"undefined"!=typeof ResizeObserver&&new ResizeObserver(x).observe(t("live"))}const M=()=>l&&Date.now()-l.stamp<(n?6e4:78e4)&&l.stamp<=Date.now()+3e4;function S(t,e,n){return'<button class="row '+(n?"busy":"available")+'" data-box="'+t+'"><span class="number"><b>'+t+'</b>号箱</span><span class="number"><strong>'+e+"</strong>口</span>"+(n?'<span class="when"><b>剩 '+i(n)+"</b><small>"+function(t){const e=t=>Math.floor((t+288e5)/864e5),n=e(t)-e(Date.now());return(n<=0?"":1===n?"明天 ":n+" 天后 ")+a(t)}(n)+" 结束</small></span>":'<span class="tag"><svg aria-hidden="true"><use href="#check"/></svg>空闲</span>')+"</button>"}function D(t,e,n=!0){return'<button class="group" data-box="'+t+'"><b>'+t+' 号箱</b><span class="chips">'+e.map((t=>"<span"+(n?"":' style="background:var(--muted);color:var(--dim)"')+">"+t+"口</span>")).join("")+'</span><svg><use href="#chev"/></svg></button>'}function L(t){w=t;try{localStorage.setItem("layout-2",JSON.stringify(w))}catch{}T()}function T(){if(t("byPort").setAttribute("aria-pressed",String("port"===w)),t("byBox").setAttribute("aria-pressed",String("box"===w)),!M())return u||C(!0),t("stat").innerHTML="<strong>—</strong><span>空闲口</span>",t("results").innerHTML='<div class="empty">'+(u?"正在读取插口状态…":n?"暂时无法读取，请刷新重试":"暂无有效快照，请看下方中网充原页")+"</div>",g="",y="",t("excluded").textContent="故障及未知插口不参与推荐",t("all").disabled=!0,t("other").hidden=!0,t("stamp").textContent=l?"状态已过期":"",void(t("panel").open&&t("panel").close());const e=Date.now(),o=l.boxes.map((t=>({num:t.num,ports:t.ports.filter((e=>!s.has(h(t.num,e.id))))}))),r=function(t,e){const n={free:[],soon:[],fault:0,unknown:0,untimed:0};for(const{num:o,ports:s}of t){const t=[];for(const{id:r,status:a,end:i}of s)"free"===a?t.push(r):"fault"===a?n.fault++:"busy"!==a?n.unknown++:Number.isFinite(i)&&i>e?n.soon.push({num:o,id:r,end:i}):n.untimed++;t.length&&n.free.push({num:o,ids:t.sort(((t,e)=>t-e))})}return n.free.sort(((t,e)=>t.num-e.num)),n.soon.sort(((t,e)=>t.end-e.end||t.num-e.num||t.id-e.id)),n}(o,e),c=r.free.reduce(((t,e)=>t+e.ids.length),0);u||C(!c||e-l.stamp>=3e5);const d=o.reduce(((t,e,n)=>t+l.boxes[n].ports.length-e.ports.length),0);t("all").disabled=!1,t("stat").innerHTML="<strong>"+c+"</strong><span>空闲口</span>";let p=("port"===w?'<div class="head"><span>电箱</span><span>插口</span><span>状态</span></div>':'<div class="caption">空闲插口<small>按箱号排列</small></div>')+(r.free.map((t=>"box"===w?D(t.num,t.ids):t.ids.map((e=>S(t.num,e,null))).join(""))).join("")||'<div class="empty">暂无可推荐的空闲口</div>');r.soon.length&&(p+='<div class="rule">充电中 · 预计最早结束优先</div>'+r.soon.map((t=>S(t.num,t.id,t.end))).join(""));const m=p.replace(/剩 \d+:\d\d:\d\d/g,"剩");if(g===m&&t("results").querySelectorAll?y!==p&&t("results").querySelectorAll(".when b").forEach(((t,e)=>t.textContent="剩 "+i(r.soon[e].end))):(t("results").innerHTML=p,g=m),y=p,t("other").hidden=!r.untimed,r.untimed){t("more").textContent="占用中 · "+r.untimed+" 个口暂无结束时间";const n=o.map((t=>{const n=t.ports.filter((t=>"busy"===t.status&&!(t.end>e))).map((t=>t.id));return n.length?D(t.num,n,!1):""})).join("");t("unsorted").innerHTML!==n&&(t("unsorted").innerHTML=n)}t("excluded").textContent=["已排除 "+r.fault+" 个故障口",r.unknown?"状态未知 "+r.unknown+" 个":"",d?"手动隐藏 "+d+" 个":""].filter(Boolean).join(" · "),t("stamp").textContent=(n?"中网充 ":"地图更新 ")+a(l.stamp,!0),n||u||(t("warning").innerHTML=e-l.stamp>=3e5?'<p class="warn">地图数据来自 '+Math.floor((e-l.stamp)/6e4)+" 分钟前，请以中网充原页为准。</p>":""),t("panel").open&&A(b)}function A(e){if(!M())return;const n=l.boxes.find((t=>t.num===e));b=n?e:null,t("panelTitle").textContent=n?e+" 号箱 · 橘园北侧":"全部电箱",t("manageTip").textContent=n?"点插口可在本机隐藏，再点一次恢复。系统标记的故障口自动排除。":"点箱号查看插口。标色的电箱有可推荐的空闲口。";const o=n?'<div class="sockets">'+n.ports.map((t=>{const n=s.has(h(e,t.id))?"off":t.status;return'<button class="socket '+n+'" data-id="'+t.id+'"><b>'+t.id+"</b>"+{off:"已隐藏",free:"空闲",busy:t.end>Date.now()?a(t.end):"使用中",fault:"故障",unknown:"未知"}[n]+"</button>"})).join("")+"</div>":'<div class="wrap">'+l.boxes.map((t=>'<button data-box="'+t.num+'" class="'+(t.ports.some((e=>"free"===e.status&&!s.has(h(t.num,e.id))))?"ok":"")+'">'+t.num+" 号箱</button>")).join("")+"</div>";t("content").innerHTML!==o&&(t("content").innerHTML=o),t("panel").open||t("panel").showModal()}function E(t){const e=t.target.closest("[data-box]");e&&A(Number(e.dataset.box))}function H(){if(n||document.hidden)return;k=Date.now();const e=document.createElement("iframe");e.title="中网充 34 号箱原页",e.tabIndex=-1,e.setAttribute("scrolling","no"),e.setAttribute("sandbox","allow-scripts allow-same-origin"),e.setAttribute("inert",""),e.referrerPolicy="no-referrer",e.src=t("original").href,t("live").replaceChildren(e)}async function N(t){const e=new AbortController,n=setTimeout((()=>e.abort()),12e3);try{const n=await fetch(t,{signal:e.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"});if(!n.ok)throw Error("http");return await n.json()}finally{clearTimeout(n)}}async function j({num:t,size:n}){const o=e?await window.chargeNative("station"):await N("/station?num="+t);if(!o||!Array.isArray(o.ports)||o.ports.length!==n||!Number.isFinite(o.stamp)||Math.abs(Date.now()-o.stamp)>=6e4)throw Error("invalid");const s=new Set,r=o.ports.map((t=>{if(!Number.isInteger(t.id)||t.id<1||t.id>n||s.has(t.id))throw Error("socket");s.add(t.id);const e=["free","busy","fault"].includes(t.status)?t.status:"unknown",r="busy"===e&&Number.isFinite(t.end)&&t.end>o.stamp&&t.end<o.stamp+864e6?t.end:null;return{id:t.id,status:e,end:r}})).sort(((t,e)=>t.id-e.id));return{num:t,stamp:o.stamp,ports:r}}function z(){const e=Math.max(0,Math.ceil((c+3e4-Date.now())/1e3));t("timer").textContent=e+" 秒后刷新",T()}async function I(){if(!u){u=!0,c=Date.now(),t("refresh").disabled=!0,t("checked").textContent="正在查询…",t("warning").innerHTML="",z();try{if(n){const t=await Promise.all(f.map(j));l={boxes:t,stamp:Math.min(...t.map((t=>t.stamp)))}}else H(),l=await async function(){const t=await N("https://chargers.dpdns.org/api/get_status/jiulonghu"),e=t?.last_update_time;if(200!==t?.code||!Number.isFinite(e)||Date.now()-e>=78e4||e>Date.now()+3e4||t.fault_info||!Array.isArray(t.status?.stations))throw Error("map");const n=t.status.stations.filter((t=>"橘园北侧"===t?.name));if(1!==n.length||n[0].fault_info||!Array.isArray(n[0].chargers))throw Error("site");return{stamp:e,boxes:f.map((({num:t,size:e})=>{const o=n[0].chargers.filter((e=>e.name===t+"#"||String(e.name)===String(t))),s=o[0];if(1!==o.length||s.fault_info||!Array.isArray(s.sockets)||s.sockets.length!==e||Number(s.total_count)!==e)throw Error("box");return{num:t,ports:s.sockets.map(((t,e)=>({id:e+1,end:null,status:1===t?"free":0===t?"busy":2===t?"fault":"unknown"})))}}))}}();t("checked").textContent="已查询 "+a(Date.now(),!0)}catch(e){l=null,t("checked").textContent="查询失败",t("warning").innerHTML=n?'<p class="warn">暂未取得中网充状态，请重新查询。</p>':""}finally{u=!1,t("refresh").disabled=!1,z(),m&&(m=!1,d||document.hidden||I())}}}function _(){d=!0}function O(){if(document.hidden)return;if(n||x(),!d&&Date.now()-p<750)return;const t=d;d=!1,p=Date.now(),u?t&&(m=!0):I()}t("byPort").onclick=()=>L("port"),t("byBox").onclick=()=>L("box"),t("all").onclick=()=>A(null),t("close").onclick=()=>t("panel").close(),t("results").onclick=t("unsorted").onclick=E,t("content").onclick=e=>{const n=e.target.closest("[data-id]");if(!n)return E(e);const r=h(b,n.dataset.id);s.has(r)?s.delete(r):s.add(r);try{localStorage.setItem(o,JSON.stringify([...s]))}catch(e){t("warning").textContent="隐藏设置仅本次有效"}T()},t("refresh").onclick=I,document.addEventListener("visibilitychange",(()=>document.hidden?_():O())),window.addEventListener("pagehide",_),window.addEventListener("pageshow",(t=>{t.persisted&&O()})),window.addEventListener("focus",O),window.addEventListener("online",(()=>{document.hidden||I()})),setInterval((()=>{document.hidden||d||(!u&&Date.now()-c>=3e4?I():z())}),1e3),I(),"serviceWorker"in navigator&&"https:"===location.protocol&&navigator.serviceWorker.register("./sw.js").catch((()=>{}))})();</script></body></html>
