@@ -1,0 +1,225 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-title" content="橘园快查"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d171a" media="(prefers-color-scheme: dark)"><title>橘园快查 · 校区总览</title><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><style>
+:root{color-scheme:light dark;--bg:#f3f6f5;--paper:#fff;--ink:#122c31;--dim:#54676b;--edge:#e1e9e7;--green:#00684c;--mint:#dcf6e9;--amber:#914c04;--cream:#fff1db;--red:#ad2e2e;--muted:#e8eeed;--lift:0 2px 6px #152e2907;--hero:#11383a;--accent:#f89530;--highlight:#f6faf9}
+@media(prefers-color-scheme:dark){:root{--bg:#0d171a;--ink:#f3f9fa;--paper:#17252a;--edge:#2b3a40;--dim:#adc1c7;--green:#82edb5;--mint:#123f35;--amber:#ffbf71;--cream:#392c20;--red:#ff9f93;--muted:#26363b;--hero:#143a39;--accent:#ffae52;--highlight:#1b2c31}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.48 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button,a{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}button{background:none;padding:0;border:0}button:active{opacity:.68}button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}button:disabled{opacity:.6;cursor:wait}
+h1,h2,p{margin:0}a{color:var(--green);text-underline-offset:3px}svg{vertical-align:middle;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}small,.hint,footer{font-size:14px;color:var(--dim)}
+main{max-width:600px;margin:auto;padding:calc(5px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+.line,.brand,.action,.row,.switch,.group,.choice,.tag,.tabs,.head,.chips,.when{display:flex;align-items:center;gap:7px}.line,.row,.choice{justify-content:space-between}
+.brand{font-size:19px;font-weight:800;gap:8px}.brand small{border-left:1px solid var(--edge);padding-left:9px;font-size:13px;font-weight:500}.brand svg{width:32px;height:32px;stroke:none}
+.action{font-size:14px;font-weight:600;color:var(--green);min-height:44px;gap:5px}.action svg{width:17px}#refresh{padding:0 3px;color:var(--ink)}#refresh:disabled svg{animation:spin 1.3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.hero{background:var(--hero);position:relative;color:#fff;padding:13px 18px;border-radius:17px;margin:5px 0 9px;overflow:hidden;gap:5px}
+.hero>div:first-child{z-index:1;min-width:0}.trace{position:absolute;right:23%;top:50%;transform:translateY(-50%);width:24%;max-width:120px;height:100%;opacity:.54;pointer-events:none}
+.campus,.sub{font-size:13px;color:#c1ded9;display:flex;align-items:center;gap:4px;line-height:1.45}.campus svg{width:14px;height:14px}.switch{font-size:23px;font-weight:750;gap:5px;text-align:left;min-height:44px;line-height:1.2}.switch svg{width:19px;height:19px;stroke-width:2;color:#ffbe6d}
+.score{line-height:1.14;text-align:center;color:#a6f8c7;min-width:70px;flex-shrink:0}.score strong{display:block;font-size:44px;letter-spacing:-1px;font-weight:760}.score span{font-size:14px;font-weight:600}
+.stamps{font-size:13px;color:var(--dim);padding:0 3px}.tools{margin:5px 0 0;gap:4px}.tabs{gap:12px}.tabs button{display:flex;align-items:center;gap:5px;border-bottom:3px solid transparent;font-size:15px;padding:3px 3px 0;min-height:44px;font-weight:500;color:var(--dim)}.tabs svg{width:16px;height:16px;stroke-width:2.1}.tabs button[aria-pressed=true]{color:var(--ink);font-weight:750;border-color:var(--accent)}.tools .action{gap:2px}
+.card,details,dialog{background:var(--paper);border:1px solid var(--edge);border-radius:16px;box-shadow:var(--lift);overflow:hidden}.card{margin:6px 0 8px}details{margin:9px 0}
+.head,.row{display:grid;grid-template-columns:32% 26% 42%;gap:0;padding:0 16px;text-align:left;width:100%}.head{font-size:13px;font-weight:600;color:var(--dim);min-height:34px;background:var(--highlight)}.head span:last-child{text-align:right}.row{min-height:52px;border-top:1px solid var(--edge);font-size:16px}.row b,.row strong{font-size:22px;font-weight:700;color:var(--ink);line-height:1.2}.row .number{display:inline-flex;gap:5px;align-items:baseline;font-size:14px;font-weight:500;color:var(--dim)}.row.available strong{color:var(--green)}.row .number:nth-child(2){position:relative}.row .number:nth-child(2):before{content:"";position:absolute;left:-16%;top:13%;height:74%;width:1px;background:var(--edge)}.row:active,.group:active{background:var(--highlight)}
+.tag{justify-self:end;color:var(--green);background:var(--mint);font-size:14px;font-weight:650;border-radius:15px;gap:5px;padding:5px 11px}.tag svg{width:16px;height:16px;border-radius:50%;color:var(--mint);background:var(--green);padding:1px}.when{justify-self:end;align-items:flex-end;flex-direction:column;gap:0;padding:7px 0;white-space:nowrap}.when b{font-size:15px;color:var(--amber)}.when small{font-size:13px}.rule{padding:10px 16px;background:var(--cream);color:var(--amber);font-size:14px;font-weight:600}
+.empty{text-align:center;padding:18px;font-size:15px;color:var(--dim);border-top:1px solid var(--edge)}.hint{font-size:13px;line-height:1.65}.foot{padding:10px 16px;border-top:1px solid var(--edge)}.warn{color:var(--amber);font-size:13px;padding:3px 3px 0;margin-top:1px}
+.group{width:100%;padding:11px 14px;gap:12px;min-height:53px;text-align:left;border-top:1px solid var(--edge)}.group b{min-width:62px}.group .chips{gap:5px;flex-wrap:wrap;flex:1}.chips span{background:var(--mint);color:var(--green);border-radius:7px;min-width:37px;text-align:center;padding:4px 7px;font-weight:650}.group svg{width:15px;color:var(--dim)}
+.caption{display:flex;align-items:center;gap:5px;padding:11px 14px;font-weight:600;font-size:15px}.caption svg{color:var(--green)}.caption small{margin-left:auto}.note{padding:0 4px 6px}.note a{display:flex;align-items:center;gap:5px;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}.source{padding:0 15px 12px;color:var(--dim);overflow-wrap:anywhere}details{font-size:14px}summary{cursor:pointer;padding:13px 15px;font-weight:600}details p{padding:0 15px 12px;color:var(--dim)}#other:empty{display:none}footer{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:10px 0}
+dialog{position:fixed;color:var(--ink);margin:auto;width:min(430px,94vw);padding:19px;max-height:88vh;max-height:88dvh;overflow:auto}dialog::backdrop{background:#061a17ae}dialog:not([open]){display:none}dialog.fallback[open]{display:block;inset:6vh 0 auto;z-index:20;box-shadow:0 0 0 130vmax #061a17ae}dialog h2{font-size:18px}dialog p{margin:10px 0}.close{border-radius:50%;width:44px;height:44px;flex-shrink:0;background:var(--muted)}.choice{padding:13px 0;width:100%;border-top:1px solid var(--edge)}.choice small{margin-left:auto}.choice span,.active{color:var(--green);font-weight:bold}
+.sockets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}.socket{padding:9px 0;background:var(--muted);color:var(--dim);border-radius:10px;font-size:13px}.socket b{display:block;font-size:19px}.socket.free{background:var(--mint);color:var(--green)}.socket.fault{color:var(--red)}.socket.off{background:var(--cream);color:var(--amber)}.wrap{display:flex;flex-wrap:wrap;gap:7px}.wrap button{border-radius:10px;padding:10px;background:var(--muted)}.wrap .ok{background:var(--mint);color:var(--green);font-weight:bold}
+@media(max-width:375px){main{padding-left:10px;padding-right:10px}.head,.row{padding:0 12px}.switch{font-size:20px}.hero{padding:14px}.hero .score strong{font-size:36px}.tabs button{padding-inline:2px}.brand small{font-size:12px}.trace{width:20%}.row .number{gap:2px;font-size:13px}.when b{font-size:14px}.when small,.stamps{font-size:12px}.sockets{gap:4px}.socket{font-size:12px}.tag{padding:5px 8px}}
+@media(max-width:340px){.brand small,.trace{display:none}.tabs{gap:5px}.head,.row{padding:0 10px;grid-template-columns:31% 25% 44%}.row .number:nth-child(2):before{display:none}.row .number strong,.row .number b{font-size:20px}.when b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#refresh:disabled svg{animation:none}}
+@media(hover:hover){.row:hover,.group:hover,.choice:hover{background:var(--highlight)}}
+.stamps{flex-wrap:wrap;row-gap:2px;font-variant-numeric:tabular-nums}
+#checked{color:var(--green);font-weight:600}
+#timer:empty{display:none}
+@media(max-width:440px){#timer:not(:empty){width:100%;text-align:right}}
+nav{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:var(--muted);border-radius:13px;margin:5px 0 11px}
+nav>*{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:10px;color:var(--dim);text-decoration:none;font-size:15px;font-weight:600}
+nav [aria-current]{color:var(--green);background:var(--paper);box-shadow:0 1px 4px #193a3620;font-weight:740}
+nav svg{width:17px;height:17px}main{max-width:500px}
+#campusLayer{position:fixed;inset:0;width:100%;height:100%;min-height:100dvh;background:var(--bg);border:none;z-index:50}
+
+
+:root{
+  --paper:#fff;--ink:#122e2d;--dim:#526964;--edge:#dee7e3;--muted:#e7eeeb;
+  --green:#066849;--mint:#dff5e9;--cream:#fff2dd;--amber:#884604;
+  --accent:#ffb052;--highlight:#f6f9f7;--hero:#103b37;
+  --lift:0 2px 3px #0b302509,0 8px 24px #0b302504;
+  --radius:18px;--gutter:17px;--rail:#0b302e;--spot:#28674e;
+  --navtext:#c0d8d0;--headerline:#fffaef21;--onhero:#fffefa;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#172526;--ink:#eff7f3;--dim:#a9c0bc;--edge:#2b3d3e;--muted:#263739;
+    --green:#90e9b8;--mint:#153d33;--cream:#392d1f;--amber:#ffbf74;
+    --highlight:#1b2c2c;--rail:#10332f;--spot:#215a46;--lift:0 3px 12px #020b0c1c;
+  }
+}
+html{scroll-padding-top:10px}
+body,button,a{font-variant-numeric:tabular-nums lining-nums}
+body{-webkit-font-smoothing:antialiased}
+main{max-width:512px;padding-top:calc(env(safe-area-inset-top) + 4px)}
+main>header{min-height:53px;margin-bottom:4px}
+.brand{font-size:19px;font-weight:800;letter-spacing:.015em;gap:8px}
+.brand svg{width:34px;height:34px}
+.brand small{line-height:1.2;font-size:12px;font-weight:500;letter-spacing:0}
+#refresh{position:relative;isolation:isolate;gap:5px;justify-content:center;min-width:72px;padding:0 8px;color:var(--ink)}
+#refresh::before{
+  content:"";position:absolute;inset:5px 0;z-index:-1;border-radius:12px;
+  background:var(--paper);border:1px solid var(--edge);box-shadow:var(--lift)
+}
+#refresh svg{color:var(--green);stroke-width:2.1}
+nav{
+  position:relative;overflow:hidden;background:var(--rail);margin:0;gap:0;
+  padding:0 7px;border-radius:21px 21px 0 0
+}
+nav>*{position:relative;gap:7px;min-height:46px;border-radius:0;color:var(--navtext);font-weight:550}
+nav a[aria-current]{color:var(--onhero);background:transparent;box-shadow:none;font-weight:700;cursor:default}
+nav a[aria-current] svg{color:var(--accent);stroke-width:2.25}
+nav a[aria-current]::after{
+  content:"";position:absolute;left:50%;bottom:0;width:82px;height:3px;
+  transform:translateX(-50%);background:var(--accent);border-radius:3px 3px 0 0
+}
+nav a:focus-visible,.hero button:focus-visible{outline:2px solid #ffe3be;outline-offset:-3px}
+nav a:not([aria-current]):active{background:#fafbf718}
+.hero{
+  margin:0 0 8px;border-radius:0 0 21px 21px;padding:12px 19px 15px;
+  background:radial-gradient(ellipse 57% 155% at 96% 102%,var(--spot),transparent 97%),
+             linear-gradient(110deg,var(--rail),var(--hero));
+  box-shadow:inset 0 1px 0 var(--headerline),0 6px 14px #112f310a
+}
+.hero::after{
+  content:"";position:absolute;right:-1px;bottom:-1px;width:45%;height:100%;
+  pointer-events:none;opacity:.3; background:radial-gradient(circle,#d5f5db66 .7px,transparent .95px) 0 0/9px 9px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000);mask-image:linear-gradient(90deg,transparent,#000)
+}
+.hero h1{font-size:inherit}
+.hero .switch{color:var(--onhero);letter-spacing:.01em;font-weight:720;font-size:23px}
+.hero h1.switch{min-height:41px}
+.hero button.switch{min-height:44px}
+.hero button.switch svg{border-radius:50%;background:#fdfdfd19;color:#fff2d2;width:20px;height:20px;padding:2px}
+.campus,.sub{font-weight:450;color:#c6dfd6;font-size:13px}
+.campus svg{color:#ffd19a}
+.trace{width:19%;right:25%;opacity:.58;height:80%}
+.trace g{stroke:#86b8aa;stroke-width:1.6}
+.hero .score{
+  position:relative;z-index:1;min-width:77px;isolation:isolate;display:flex;
+  flex-direction:column;gap:3px;align-items:center;justify-content:center;padding:0 3px
+}
+.hero .score strong{font:730 43px/1.04 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;color:#adf5c3;font-variant-numeric:tabular-nums}
+.hero .score span{font-size:13px;font-weight:600;color:#e4f7eb}
+.hero #countdown{color:#ffcd88;font-size:36px;letter-spacing:-.025em}
+.hero #countdown::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:77px;height:77px;transform:translate(-50%,-50%);border:1px solid #ffe3b83b;border-radius:50%;background:#0e2a2929}
+main>.stamps{padding:1px 4px;margin:0;min-height:22px;color:var(--dim);font-size:13px;line-height:1.45}
+#checked{font-weight:550;color:var(--dim)}
+#timer{color:var(--dim)}
+#warning:empty{display:none}
+.warn{padding:6px 10px;border-radius:9px;background:var(--cream);margin-top:6px;line-height:1.5}
+.tools,.cap{margin:6px 0 4px;min-height:44px}
+.tabs{gap:5px}
+.tabs button{position:relative;isolation:isolate;gap:5px;border:0;padding:0 11px;font-size:14px;min-height:44px}
+.tabs button[aria-pressed=true]{color:var(--green);border:0;font-weight:700}
+.tabs button[aria-pressed=true]::before{content:"";position:absolute;inset:4px 0;z-index:-1;background:var(--mint);border-radius:11px}
+#all,#manage,#original{padding:0 2px 0 6px;white-space:nowrap}
+.cap{padding:0 4px;font-size:14px}
+.cap b{font-weight:650}
+.card,details{border-radius:var(--radius);box-shadow:var(--lift)}
+.card{margin-top:0}
+.head,.row{grid-template-columns:32% 25% 43%;padding-inline:var(--gutter)}
+.head{min-height:35px;font-weight:500;letter-spacing:.03em}
+.row{position:relative;min-height:52px;border:0}
+.row::before{content:"";position:absolute;inset:0 var(--gutter) auto;height:1px;background:var(--edge)}
+.head+.row::before,.rule+.row::before{display:none}
+.row .number{gap:5px;color:var(--dim);font-size:14px;font-weight:450}
+.row .number b,.row .number strong{color:var(--ink);font-size:22px;font-weight:670;letter-spacing:-.02em}
+.row .number:nth-child(2)::before{content:none}
+.row.available .number strong{color:var(--green);font-weight:750;font-size:23px}
+.row.available{background:linear-gradient(90deg,var(--paper) 50%,var(--highlight))}
+.row.available:active{background:var(--mint);opacity:1}
+.row .tag{background:transparent;color:var(--green);padding:0 1px;gap:6px;font-size:15px;font-weight:650}
+.row .tag svg{width:17px;height:17px;padding:2px}
+.row .when{gap:2px;font-size:14px;line-height:1.35;padding:8px 0}
+.row .when b{color:var(--ink);font-weight:650;font-size:16px}
+.row .when small{color:var(--dim);font-size:13px}
+.rule{display:flex;align-items:center;gap:7px;padding:8px var(--gutter);background:var(--cream);color:var(--amber);font-size:13px;font-weight:600}
+.rule::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.rule+.busy .when b{color:var(--amber);font-weight:750}
+.caption,.group,.foot{padding-inline:var(--gutter)}
+.caption{background:var(--highlight);font-size:14px}
+.group{padding-block:9px;gap:10px}
+.group b{font-size:16px}
+.chips span{padding:4px 8px;border-radius:8px;font-weight:650}
+.foot{color:var(--dim);background:var(--highlight);font-size:13px}
+#embedded{margin-top:10px}
+#embedded .cap{margin:0;border:1px solid var(--edge);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0;background:var(--paper);padding:1px 13px}
+#original{display:inline-flex;align-items:center;gap:6px}
+#original::after{
+  content:"";width:12px;height:12px;background:linear-gradient(currentColor,currentColor) top right/10px 1.5px no-repeat,
+  linear-gradient(currentColor,currentColor) top right/1.5px 10px no-repeat,
+  linear-gradient(135deg,transparent 44%,currentColor 45% 54%,transparent 55%)
+}
+#embedded #live{border-radius:0 0 var(--radius) var(--radius);margin:0 0 10px;box-shadow:var(--lift)}
+#embedded>.hint,#sorted>.hint{padding-inline:5px}
+details{margin:10px 0}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;list-style:none;padding:11px var(--gutter)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;flex-shrink:0;transform:translateY(-1px) rotate(45deg);border:solid var(--dim);border-width:0 1.5px 1.5px 0;margin-right:3px}
+details[open] summary::after{transform:translateY(1px) rotate(225deg)}
+details p,.source{line-height:1.7;padding-inline:var(--gutter)}
+dialog{border-radius:22px;padding:18px;box-shadow:0 16px 65px #00191530}
+dialog::backdrop{background:#051c20a8}
+.close{position:relative;isolation:isolate;background:none;color:var(--dim)}
+.close::before{content:"";position:absolute;inset:5px;z-index:-1;background:var(--muted);border-radius:50%}
+.wrap button{min-height:44px}
+.socket{min-height:63px;border-radius:12px}
+.socket b{font-size:20px}
+@media(max-width:375px){
+  :root{--gutter:13px}
+  main>header{min-height:49px}
+  .brand{gap:6px;font-size:18px}
+  .brand small{font-size:12px;padding-left:6px}
+  .brand svg{width:31px;height:31px}
+  #refresh{min-width:65px;padding-inline:6px}
+  .hero{padding:11px 14px 13px}
+  .hero .switch{font-size:20px}
+  .hero .score{min-width:70px}
+  .hero .score strong{font-size:38px}
+  .hero #countdown::after{width:71px;height:71px}
+  .trace{width:15%;right:26%;opacity:.45}
+  .row .when b,.row .tag{font-size:14px}
+  .row .when small{font-size:12px}
+  .row .number{gap:3px;font-size:13px}
+  .row .number b,.row .number strong{font-size:20px}
+  .tabs button{padding-inline:8px}
+  .cap{font-size:13px}
+}
+@media(max-width:350px){
+  .brand small,.trace{display:none}
+  .stamps,#timer,#checked{font-size:12px}
+  .head,.row{grid-template-columns:32% 22% 46%}
+  .hero .switch{font-size:19px}
+  .cap{gap:1px}
+}
+@media(hover:hover){.row.available:hover,.tabs button:hover{background:var(--highlight)}nav a[href]:hover{color:#fff}}
+@media(prefers-reduced-motion:no-preference){
+  .row,.group,.tabs button,nav>a,.action{transition:background-color .14s,color .14s,opacity .14s}
+  summary::after{transition:transform .16s}
+}
+
+#embedded .cap{gap:12px}
+#embedded .cap b{margin-right:auto}
+#zoom{min-width:46px;justify-content:center}
+#zoom::before{content:"";width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;box-sizing:border-box}
+#zoom{position:relative}
+#zoom::after{content:"";position:absolute;top:26px;left:10px;width:5px;height:1.6px;transform:rotate(45deg);background:currentColor}
+#track{overflow-x:auto;overflow-y:hidden;border-radius:0 0 var(--radius) var(--radius);margin:0 0 10px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#embedded #live{max-width:none;overflow:hidden;margin:0;border-radius:0;box-shadow:none}
+#live iframe{transform:scale(var(--scale,.45)) translateY(-162px)}
+#panHint{color:var(--green);font-weight:600;margin-bottom:5px}
+#embedded .hint{line-height:1.65}
+#embedded .hint b{color:var(--ink)}
+#embedded .tip{font-size:12px;margin-top:2px}
+@media(prefers-color-scheme:dark){
+  #live iframe{filter:invert(1) hue-rotate(204deg) brightness(1.96) contrast(.87)}
+  #live{background:var(--paper)}
+}
+@supports (background:conic-gradient(red,blue)) and (-webkit-mask:radial-gradient(red,blue)){
+  .hero #countdown::after{border:0;background:conic-gradient(#ffd294 var(--progress,360deg),#cfedd62b 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px))}
+}</style></head><body><svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><symbol id="reload" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-1.6 7M21 4v6h-6"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke-width="2.5"/></symbol><symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol></defs></svg><main><header class="line"><div class="brand"><svg aria-hidden="true" viewBox="0 0 128 128"><rect rx="31" width="128" height="128" fill="#112f32"/><path d="M66 32C68 18 81 12 98 17C92 31 80 36 66 32Z" fill="#9be8ae"/><path d="M59 31C46 32 38 27 34 17C46 16 56 20 59 31Z" fill="#42cf91"/><path d="M64 38C82 33 105 39 108 66C111 88 94 110 64 110C34 110 17 88 20 66C23 39 46 33 64 38Z" fill="#ffad42"/><path d="M33 90C59 104 92 81 102 49C117 72 105 108 67 110C50 111 37 101 33 90Z" fill="#ff902a"/><path d="M66 47L42 76Q40 79 44 79H59L54 99Q53 102 56 100L87 67Q89 64 85 64H68L73 47Q74 44 70 44Q68 44 66 47Z" fill="#112f32"/></svg>
+橘园快查<small>地图约 10 分钟更新</small></div><button id="refresh" class="action"><svg><use href="#reload"/></svg>刷新</button></header><nav aria-label="查询范围"><a id="goBox" href="./?v=3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8L20 9h-8Z"/></svg>橘园直查</a><a id="goCampus" aria-current="page" role="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15 M15 6v15"/></svg>校区总览</a></nav><section class="hero line"><div><div class="campus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>东南大学 · 九龙湖校区</div><h1><button class="switch" id="where"><span id="location">橘园北侧车棚</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></h1><div class="sub" id="summary">电动自行车充电</div></div><svg class="trace" viewBox="0 0 92 90" aria-hidden="true"><g stroke="#63918c" stroke-width="1.3"><path d="M3 76h10a7 7 0 0 0 7-7V28a12 12 0 1 1 24 0v35a12 12 0 1 0 24 0V47"/><path d="M61 29v5m14-5v5m-17 0h20m-18 0v4a8 8 0 0 0 16 0v-4"/></g></svg><div class="score" id="stat" role="status"><strong>—</strong><span>空闲口</span></div></section><div class="line stamps"><span id="checked" role="status">等待查询</span><span id="stamp"></span><span id="timer"></span></div><div id="warning" role="status"><p class="warn">如果你在预览文件，请用浏览器打开，或直接访问<a href="https://chargers.dpdns.org/">校区充电地图</a>。</p></div><div class="tools line"><div class="tabs" role="group" aria-label="列表排列方式"><button id="byPort" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M4 5h.3M4 12h.3M4 19h.3"/></svg>按插口</button><button id="byBox" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>按电箱</button></div><button class="action" id="all">全部电箱<svg><use href="#chev"/></svg></button></div><section class="card"><div id="results"></div><div id="excluded" class="hint foot">自动排除故障口</div></section><div id="clockLink" class="note hint"><div id="scope"></div></div><details id="other"><summary id="more">占用中 · 暂无结束时间</summary><div id="unsorted"></div></details><details><summary>数据多久更新？如何隐藏坏口？</summary><div id="source" class="source"></div><p>每次打开或切回页面都会查询，停留时每分钟再查一次。“已查询”显示本次收到响应的时间。“地图更新”显示校区发布数据的时间，约每 10 分钟变一次。超过 13 分钟的数据不会进入推荐列表。</p><p>充电结束后还需要拔线。只推荐已确认空闲的插口，故障和状态未知的插口不参与排序。</p><p>点任一行查看整箱，点坏口即可在本机隐藏。要恢复时，从「全部电箱」进入，再点一次。定位仅用于估算到各车棚的直线距离。</p></details><footer><a href="https://chargers.dpdns.org/" rel="noreferrer" target="_blank">校区充电地图</a><a href="https://chargers.dpdns.org/docs" rel="noreferrer" target="_blank">数据说明</a></footer></main><dialog id="panel"><div class="line"><h2 id="panelTitle"></h2><button class="close" aria-label="关闭" id="close">✕</button></div><div id="content"></div></dialog><script>(()=>{"use strict";const t="橘园北侧",n="https://chargers.dpdns.org/api/get_status/jiulonghu",e=t=>document.getElementById(t),s=(t,n)=>{try{const e=localStorage.getItem(t);return null===e?n:JSON.parse(e)}catch(t){return n}},o=(t,n)=>{try{return localStorage.setItem(t,JSON.stringify(n)),!0}catch(t){return!1}},a=s("excluded-v1",[]);let r=t,i="box"===s("layout-2","port")?"box":"port",l=new Set(Array.isArray(a)?a:[]),c=null,u=null,d=!1,p=!1,m=!1,f=0,h=null,g=null,b=0,y=!1,v=!1,w=Date.now(),k=0;const M=(t,n,e)=>[t,n,e].join("/"),x=()=>Date.now(),C=6e4,A=(t,n)=>Number.isFinite(t)&&t>=x()-n&&t<=x()+C,L=()=>c&&A(c.stamp,78e4)&&!c.fault,j=()=>u,S=t=>String(t).padStart(2,"0");function T(t,n=!1){const e=new Date(t+288e5);return S(e.getUTCHours())+":"+S(e.getUTCMinutes())+(n?":"+S(e.getUTCSeconds()):"")}function E(n){const e=c&&c.sites.find((t=>t.name===n)),s=new Map;for(const t of e?e.list:[]){const n=L()&&!t.problem;s.set(t.num,{num:t.num,ports:t.ports.map((t=>n?{...t}:{id:t.id,status:"unknown",end:null})),stamp:n?c.stamp:0})}if(n===t&&j()){const t=s.get(34);if(!t||t.stamp<=u.stamp)s.set(34,{num:34,ports:u.ports.map((t=>({...t}))),stamp:u.stamp});else for(const n of t.ports){const t=u.ports.find((t=>t.id===n.id));"busy"===n.status&&t&&"busy"===t.status&&(n.end=t.end)}}for(const t of s.values())for(const e of t.ports)l.has(M(n,t.num,e.id))&&(e.status="off",e.end=null);return[...s.values()].sort(((t,n)=>t.num-n.num))}const P=(t,n,e="b")=>'<span class="number"><'+e+">"+t+"</"+e+">"+n+"</span>";function I(t,n,e){const s=e?'<span class="when"><b>剩 '+function(t){const n=Math.ceil((t-x())/C);return n<=0?"待确认":n<60?n+" 分钟":Math.floor(n/60)+" 小时"+(n%60?" "+n%60+" 分":"")}(e)+"</b><small>"+function(t){const n=t=>Math.floor((t+288e5)/864e5),e=n(t)-n(x());return(e<=0?"":1===e?"明天 ":e+" 天后 ")+T(t)}(e)+" 结束</small></span>":'<span class="tag"><svg aria-hidden="true"><use href="#check"/></svg>空闲</span>';return'<button class="row '+(e?"busy":"available")+'" data-box="'+t+'">'+P(t,"号箱")+P(n,"口","strong")+s+"</button>"}function _(t,n,e){return'<button class="group" data-box="'+t+'"><b>'+t+' 号箱</b><span class="chips">'+n.map((t=>"<span"+(e?"":' style="background:var(--muted);color:var(--dim)"')+">"+t+"口</span>")).join("")+'</span><svg aria-hidden="true"><use href="#chev"/></svg></button>'}function H(){const n=E(r),s=function(t,n){const e={free:[],soon:[],fault:0,unknown:0,untimed:0};for(const{num:s,ports:o}of t){const t=[];for(const{id:a,status:r,end:i}of o)"free"===r?t.push(a):"fault"===r?e.fault++:"busy"!==r?e.unknown++:Number.isFinite(i)&&i>n?e.soon.push({num:s,id:a,end:i}):e.untimed++;t.length&&e.free.push({num:s,ids:t.sort(((t,n)=>t-n))})}return e.free.sort(((t,n)=>t.num-n.num)),e.soon.sort(((t,n)=>t.end-n.end||t.num-n.num||t.id-n.id)),e}(n,x()),o=n.reduce(((t,n)=>t+n.ports.length),0),a=n.filter((t=>t.stamp)).length,l=s.free.reduce(((t,n)=>t+n.ids.length),0),f=n.reduce(((t,n)=>t+n.ports.filter((t=>"off"===t.status)).length),0),h=!(!L()||!a||a!==n.length),y=r===t&&j(),v=s.unknown-f,w=d&&!p;e("location").textContent=r+"车棚",e("summary").textContent=h?n.length+" 台电箱 · "+o+" 个插口":a?"当前仅查到 "+a+" 台电箱":w?"正在查询…":"暂无有效状态",e("stat").innerHTML="<strong>"+(a?l:"—")+"</strong><span>"+(h?"空闲口":"已知空闲")+"</span>",e("checked").textContent=d?"正在查询…":m?"查询失败":"已查询 "+T(b,!0),e("stamp").textContent=L()?"地图更新 "+T(c.stamp,!0):w?"":"地图待更新",e("timer").textContent=y?"34 号箱更新 "+T(u.stamp,!0):"",e("byBox").setAttribute("aria-pressed",String("box"===i)),e("byPort").setAttribute("aria-pressed",String("port"===i));const k=[];L()||w?L()&&m?k.push("地图刷新失败，以下为上次查到的状态。"):L()&&x()-c.stamp>5*C&&k.push("地图数据来自 "+Math.floor((x()-c.stamp)/C)+" 分钟前，空闲情况可能已变化。"):k.push((c?"地图状态异常或已过期。":"暂时连不上校区地图。")+(y?"当前只列出 34 号箱。":"请检查网络后点刷新。")),e("warning").innerHTML=k.length?'<p class="warn">'+k.join(" ")+"</p>":"";let M="port"===i?'<div class="head"><span>电箱</span><span>插口</span><span>状态</span></div>':'<div class="caption">空闲插口<small>按箱号排列</small></div>';M+=l?s.free.map((t=>"box"===i?_(t.num,t.ids,!0):t.ids.map((n=>I(t.num,n))).join(""))).join(""):'<div class="empty">'+(a?!h||v||f?"暂无可确认的空闲口":"当前没有空闲口":d?"正在读取插口状态…":"暂无可用数据")+"</div>",s.soon.length&&(M+='<div class="rule">预计最早结束优先 · 仅 34 号箱</div>',M+=s.soon.map((t=>I(t.num,t.id,t.end))).join("")),e("results").innerHTML!==M&&(e("results").innerHTML=M),e("excluded").textContent=a?["已排除 "+s.fault+" 个故障口",f?"手动隐藏 "+f+" 个":"",v?"状态未知 "+v+" 个":""].filter(Boolean).join(" · "):"故障及未知插口不参与推荐",e("clockLink").hidden=r!==t,e("scope").textContent=y?"已按剩余时间排列 34 号箱。其余电箱没有公开倒计时。":"地图没有倒计时。点顶部「橘园直查」查看 34 号箱的最新状态。",e("other").hidden=!s.untimed,e("more").textContent="占用中 · "+s.untimed+" 个口暂无结束时间",e("other").open&&N(n),e("source").textContent=n.length?r+" · "+n.map((t=>t.num)).join("、")+" 号箱":"暂无电箱列表",null!==g&&W()&&R(g,!0)}function N(t){e("unsorted").innerHTML=t.map((t=>{const n=t.ports.filter((t=>"busy"===t.status&&!(t.end>x()))).map((t=>t.id));return n.length?_(t.num,n,!1):""})).join("")}async function q(t,n=12e3){const e="function"==typeof AbortController?new AbortController:null;let s;try{const o=new Promise(((t,o)=>{s=setTimeout((()=>{e&&e.abort(),o(Error("timeout"))}),n)})),a=async()=>{const n=await fetch(t,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:e?e.signal:void 0});if(!n.ok)throw Error("unavailable");return n.json()};return await Promise.race([a(),o])}finally{clearTimeout(s)}}async function B(){try{let t;try{t=await q(n,7e3)}catch(e){if("unavailable"===e.message||!1===navigator.onLine)throw e;t=await q(n,10500)}const e=function(t){if(!t||200!==t.code||!Number.isFinite(t.last_update_time)||!t.status||!Array.isArray(t.status.stations)||t.status.stations.length>150)throw Error("map");const n=[];for(const e of t.status.stations){if(!e||"string"!=typeof e.name||!e.name.trim()||!Array.isArray(e.chargers)||e.chargers.length>200)continue;const t=new Set,s=[];for(const n of e.chargers){if(!n||!Array.isArray(n.sockets)||n.sockets.length>64||!/^\d{1,5}#?$/.test(n.name))continue;const o=parseInt(n.name,10);if(t.has(o))throw Error("duplicate box");t.add(o);const a=Number.isInteger(n.total_count)&&n.total_count<=64?Math.max(n.total_count,n.sockets.length):n.sockets.length,r=Array.from({length:a},((t,e)=>{const s=n.sockets[e];return{id:e+1,status:1===s?"free":0===s?"busy":2===s?"fault":"unknown",end:null}}));s.push({num:o,ports:r,problem:!(!n.fault_info&&!e.fault_info)})}s.length&&n.push({name:e.name.trim(),lat:e.lat,lng:e.lng,list:s})}if(!n.length)throw Error("empty");return{sites:n,stamp:t.last_update_time,fault:!!t.fault_info}}(t);(!c||e.stamp>=c.stamp||!L())&&(c=e),b=x(),m=!1}catch(t){m=!0}H()}async function D(){if(d)return;d=!0,f=Date.now(),e("refresh").disabled=!0;const t=r;try{H(),await Promise.all([B(),Promise.resolve()])}finally{d=!1,p=!0,e("refresh").disabled=!1,H();const n=v||t!==r&&false;v=!1,!n||document.hidden||y||D()}}function F(){y=!0}function U(){if(document.hidden)return;if(!y&&x()-w<750)return;const t=y;y=!1,w=x(),d?t&&(v=!0):D()}e("other").ontoggle=()=>{e("other").open&&N(E(r))},e("byBox").onclick=()=>{i="box",o("layout-2",i),H()},e("byPort").onclick=()=>{i="port",o("layout-2",i),H()},e("refresh").onclick=D,setInterval((()=>{document.hidden||y||d||(x()-f>=C?D():c&&x()-k>=1e4&&(k=x(),H()))}),1e3),document.addEventListener("visibilitychange",(()=>document.hidden?F():U())),window.addEventListener("pagehide",F),window.addEventListener("pageshow",(t=>{t.persisted&&U()})),window.addEventListener("focus",U),window.addEventListener("online",(()=>{document.hidden||D()}));const J=e("panel"),O=e("content"),W=()=>J.hasAttribute("open");function X(){g=null,"function"==typeof J.close?J.close():J.removeAttribute("open")}function Y(t,n,s=null,o=!1){g=s,e("panelTitle").textContent=t,o&&O.innerHTML===n||(O.innerHTML=n),W()||("function"==typeof J.showModal?J.showModal():(J.classList.add("fallback"),J.setAttribute("open",""))),o||(J.scrollTop=0)}function R(t,n=!1){const e=E(r).find((n=>n.num===t));if(!e)return void X();const s=e.ports.map((t=>{const n={off:"已隐藏",free:"空闲",busy:t.end>x()?T(t.end):"占用",fault:"故障",unknown:"未知"}[t.status];return'<button class="socket '+t.status+'" data-id="'+t.id+'"><b>'+t.id+"</b>"+n+"</button>"})).join("");Y(t+" 号箱 · "+r,'<p class="hint">'+(e.stamp?T(e.stamp,!0)+" 更新":"暂无最新状态")+'</p><div class="sockets">'+s+'</div><p class="hint">'+(e.ports.some((t=>t.end>x()))?"时间为预计结束时刻。":"")+"点插口可在本机隐藏坏口，再点恢复。系统标记的故障口会自动排除。</p>",t,n),O.querySelectorAll("[data-id]").forEach((n=>n.onclick=()=>{const e=M(r,t,n.dataset.id);l.has(e)?l.delete(e):l.add(e);const s=o("excluded-v1",[...l]);H(),s||O.insertAdjacentHTML("beforeend","<p>浏览器无法保存，本次访问有效。</p>")}))}e("close").onclick=X,J.onclick=t=>{if(t.target!==J)return;const n=J.getBoundingClientRect();(t.clientX<n.left||t.clientX>n.right||t.clientY<n.top||t.clientY>n.bottom)&&X()},document.addEventListener("click",(t=>{const n=t.target.closest("[data-box]");n&&R(Number(n.dataset.box))})),e("all").onclick=()=>{const t=E(r);Y("全部电箱",'<p class="hint">绿色表示有空闲口。点箱号查看插口，或恢复隐藏的口。</p><div class="wrap">'+t.map((t=>'<button class="'+(t.ports.some((t=>"free"===t.status))?"ok":"")+'" data-box="'+t.num+'">'+t.num+" 号箱</button>")).join("")+"</div>"+(t.length?"":"<p>暂无数据</p>"))},e("where").onclick=function n(){const s=c?c.sites:[],o=[...new Set([t,...s.map((t=>t.name))])].map((t=>{const n=E(t);return{name:t,dist:(e=s.find((n=>n.name===t)),h&&e&&e.lat&&e.lng?Math.round(111195*Math.hypot(h.lat-e.lat,(h.lng-e.lng)*Math.cos(e.lat*Math.PI/180))):1/0),count:n.some((t=>t.stamp))?n.reduce(((t,n)=>t+n.ports.filter((t=>"free"===t.status)).length),0):null};var e})).sort(((t,n)=>t.dist-n.dist)),a=navigator.geolocation&&!1!==window.isSecureContext;Y("切换车棚",'<p class="hint">'+(h?"按大致直线距离排序，定位与地图可能有偏差。":a?"默认打开橘园北侧，定位后可按距离排序。":"当前浏览器不支持定位，可手动选择车棚。")+"</p>"+(a?'<button class="action" id="gps">定位并按距离排序</button>':"")+o.map(((t,n)=>'<button class="choice '+(r===t.name?"active":"")+'" data-site="'+n+'">'+(t=>String(t).replace(/[&<>"']/g,(t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]))))(t.name)+"<small>"+(isFinite(t.dist)?"约 "+t.dist+" 米":"")+"</small><span>"+(null===t.count?"待更新":t.count+" 空闲")+"</span></button>")).join("")),O.querySelectorAll("[data-site]").forEach((t=>t.onclick=()=>{r=o[Number(t.dataset.site)].name,X(),H()})),a&&(e("gps").onclick=()=>{const t=e("gps");t.disabled=!0,t.textContent="正在定位…",navigator.geolocation.getCurrentPosition((e=>{t.isConnected&&W()&&(h=function(t,n){if(t<31.7||t>32.1||n<118.6||n>119)return{lat:t,lng:n};const e=n-105,s=t-35,o=t=>Math.sin(t*Math.PI),a=6378245,r=.006693421622965943,i=t*Math.PI/180,l=1-r*o(t/180)**2,c=2*(20*o(6*e)+20*o(2*e))/3,u=2*e-100+3*s+.2*s*s+.1*e*s+.2*Math.sqrt(Math.abs(e))+c+2*(20*o(s)+40*o(s/3)+160*o(s/12)+320*o(s/30))/3,d=300+e+2*s+.1*e*e+.1*e*s+.1*Math.sqrt(Math.abs(e))+c+2*(20*o(e)+40*o(e/3)+150*o(e/12)+300*o(e/30))/3;return{lat:t+180*u*l**1.5/(a*(1-r)*Math.PI),lng:n+180*d*Math.sqrt(l)/(a*Math.cos(i)*Math.PI)}}(e.coords.latitude,e.coords.longitude),n())}),(()=>{t.textContent="未能获取位置，点击重试",t.disabled=!1}),{timeout:1e4,enableHighAccuracy:!0})})},D(),"serviceWorker"in navigator&&"https:"===location.protocol&&navigator.serviceWorker.register("./sw.js").catch((()=>{}))})();</script></body></html>
