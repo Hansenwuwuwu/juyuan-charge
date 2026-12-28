@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-title" content="橘园快查">
+<meta name="apple-mobile-web-app-title" content="橘满电">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">
-<title>橘园快查 · 橘园北侧车棚</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<title>橘满电 · 橘园北侧车棚</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./orange.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2">
 <style>
 :root{color-scheme:only light;--bg:#f3f6f5;--paper:#fff;--ink:#122c31;--dim:#54676b;--edge:#e1e9e7;--green:#00684c;--mint:#dcf6e9;--amber:#914c04;--cream:#fff1db;--red:#ad2e2e;--muted:#e8eeed;--lift:0 2px 6px #152e2907;--hero:#11383a;--accent:#f89530;--highlight:#f6faf9}
 *{box-sizing:border-box}body{margin:0;font:16px/1.48 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
@@ -55,9 +55,9 @@ nav svg{width:17px;height:17px}main{max-width:500px}
 /* Shared light interface */
 :root {
   color-scheme:only light;
-  --bg:#fff;--paper:#fff;--ink:#17181b;--dim:#62656c;--edge:#e9e9eb;
-  --muted:#f3f3f5;--highlight:#f7f7f8;--accent:#ef761b;--amber:#a84a09;
-  --cream:#fff5e9;--green:#11704e;--mint:#eaf8f0;--red:#b73533;
+  --bg:#fff;--paper:#fff;--ink:#0b0b0b;--dim:#5f6065;--edge:#eaeaea;
+  --muted:#f3f3f5;--highlight:#f7f7f8;--accent:#f6770b;--amber:#a84a09;
+  --cream:#fff1e1;--green:#11704e;--mint:#eaf8f0;--red:#b73533;
   --hero:#fff;--lift:none;--radius:13px;--gutter:14px;
 }
 html{background:#fff;scroll-padding-top:10px}
@@ -68,15 +68,9 @@ main>header{min-height:51px;margin-bottom:6px}
 a,.action,.active{color:var(--ink)}
 button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
-.brand{font-size:19px;font-weight:780;gap:7px;letter-spacing:.015em}
+.brand{font-size:21px;font-weight:800;gap:7px;letter-spacing:.02em;color:var(--ink)}
 .brand small{padding-left:9px;margin-left:2px;border-color:#dddde0;font-size:12px;line-height:1.18;letter-spacing:0}
-.brand svg{width:33px;height:33px}
-.brand svg rect{fill:#fff3e4}
-.brand svg path:nth-of-type(1){fill:#4d453d}
-.brand svg path:nth-of-type(2){fill:#736358}
-.brand svg path:nth-of-type(3){fill:#ff9c29}
-.brand svg path:nth-of-type(4){fill:#f6710d}
-.brand svg path:nth-of-type(5){fill:#fff}
+.brand .fruit{width:44px;height:44px;object-fit:contain;margin-left:-3px;margin-right:-3px;flex-shrink:0}
 #refresh{position:relative;isolation:isolate;color:var(--ink);padding:0 10px;gap:5px;min-height:44px}
 #refresh::before{content:"";position:absolute;inset:6px 0;background:#fff;border:1px solid #e2e2e5;border-radius:18px;z-index:-1}
 #refresh svg{stroke-width:2;width:16px;height:16px}
@@ -93,7 +87,7 @@ nav a:active{opacity:.7}
 .hero .trace,.hero::after{display:none}
 .hero>div:first-child{min-width:0}
 .hero h1{font-size:inherit}
-.hero .switch{color:var(--ink);font-size:24px;letter-spacing:-.02em;line-height:1.3;font-weight:740}
+.hero .switch{color:var(--ink);font-size:25px;letter-spacing:-.015em;line-height:1.3;font-weight:780}
 .hero h1.switch{min-height:40px}
 .hero button.switch{min-height:44px;gap:6px}
 .hero button.switch svg{width:21px;height:21px;color:#34353a;background:#f2f2f4;border-radius:50%;padding:2px}
@@ -101,7 +95,9 @@ nav a:active{opacity:.7}
 .campus svg{stroke-width:2;color:#d75b09}
 .hero .score{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:78px;color:var(--ink)}
 .hero .score strong{font:720 43px/1.04 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.hero .score span{color:var(--dim);font-size:13px;font-weight:550}
+.hero .score span{color:var(--ink);font-size:13px;font-weight:620}
+.hero #stat{border:1px solid #ffe4c7;border-radius:16px;padding:5px 10px 6px;background:#fff8ef;gap:2px}
+.hero #stat strong{font-weight:780;color:var(--ink)}
 .hero #countdown{font-size:32px;letter-spacing:-.02em}
 .hero #countdown+span{font-size:12px}
 .hero #countdown::after{content:"";position:absolute;top:50%;left:50%;width:76px;height:76px;border-radius:50%;border:2px solid #ffe2c7;transform:translate(-50%,-50%);z-index:-1}
@@ -113,19 +109,20 @@ nav a:active{opacity:.7}
   }
 }
 main>.stamps{padding:0 2px 10px;margin:0;line-height:1.45;font-size:13px;color:var(--dim);border-bottom:1px solid var(--edge);flex-wrap:wrap;gap:3px 6px}
-#checked,#timer{font-weight:450;color:var(--dim)}
+#checked{font-weight:580;color:var(--ink)}
+#timer{font-weight:450;color:var(--dim)}
 #timer:empty,#warning:empty,#scope:empty{display:none}
 #warning{font-size:13px;color:var(--amber)}
 .warn{padding:7px 10px;margin:7px 0 2px;background:var(--cream);color:var(--amber);border-radius:8px;line-height:1.55}
 .tools,.cap{gap:8px;min-height:44px;margin:4px 0 5px}
 .tabs{gap:16px}
 .tabs button{position:relative;display:flex;gap:5px;padding:0 2px;min-height:44px;color:var(--dim);border:0;font-weight:500;font-size:14px}
-.tabs button[aria-pressed=true]{font-weight:700;color:var(--ink)}
+.tabs button[aria-pressed=true]{font-weight:750;color:var(--ink)}
 .tabs button[aria-pressed=true] svg{color:#ce5609}
 .tabs button[aria-pressed=true]::after{content:"";height:3px;width:25px;position:absolute;bottom:1px;left:50%;transform:translateX(-50%);border-radius:2px;background:var(--accent)}
 .cap{padding:0 2px;font-size:14px}
 .cap b{font-weight:650}
-#all,#manage,#original,#zoom{color:#414247;min-height:44px;font-size:14px;padding:0 2px 0 5px;white-space:nowrap}
+#all,#manage,#original,#zoom{color:var(--ink);min-height:44px;font-size:14px;padding:0 2px 0 5px;white-space:nowrap}
 #all svg{color:#75767c}
 #manage,#original{color:var(--amber);font-weight:600}
 select{box-sizing:border-box;padding:8px 12px;min-height:44px;color:var(--ink);background:#fff;border:1px solid #dfdfe3;border-radius:11px;font:inherit}
@@ -137,18 +134,23 @@ select{box-sizing:border-box;padding:8px 12px;min-height:44px;color:var(--ink);b
 .head span:last-child{padding-right:2px}
 .row{position:relative;min-height:52px;border:0;background:#fff}
 .row::before{content:"";position:absolute;inset:0 var(--gutter) auto;height:1px;background:var(--edge)}
-.head+.row::before,.rule+.row::before{display:none}
-.row .number{font-size:14px;font-weight:450;gap:5px;color:var(--dim)}
-.row .number b,.row .number strong,.row.available .number strong{font-size:22px;line-height:1.25;color:var(--ink);letter-spacing:-.025em;font-weight:680}
+.head+.row::before,.rule+.row::before,.caption+.row::before{display:none}
+.row .number{font-size:14px;font-weight:500;gap:4px;color:#424246}
+.row .number b,.row .number strong,.row.available .number strong{font-size:23px;line-height:1.2;color:var(--ink);letter-spacing:-.02em;font-weight:730}
 .row .number:nth-child(2)::before{content:none}
 .row:active,.group:active,.choice:active{background:#f6f6f7;opacity:1}
-.row .tag{background:none;color:var(--green);padding:0 1px;font-size:15px;font-weight:620;gap:6px}
+.row .tag{background:none;color:var(--ink);padding:0;font-size:16px;font-weight:670;gap:6px}
 .row .tag svg{width:16px;height:16px;background:#1b9267;color:#fff;padding:2px}
 .row .when{gap:2px;line-height:1.35;padding:8px 0}
-.row .when b{color:#27282d;font-size:16px;font-weight:630}
-.row .when small{color:var(--dim);font-size:13px}
-.rule{background:var(--highlight);font-size:13px;color:#565960;padding:9px var(--gutter);border-radius:10px;font-weight:550}
-.rule+.busy .when b{color:var(--amber);font-weight:700}
+.row .when b{color:var(--ink);font-size:18px;font-weight:710;letter-spacing:-.01em}
+.row .when small{color:#54545a;font-size:13px;line-height:1.3}
+/* 两个分区都只在有内容时出现。用符号和黑色标题区分状态。 */
+#results h2{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px var(--gutter);color:var(--ink);font-size:17px;line-height:1.35;font-weight:760;letter-spacing:.02em;border-radius:10px}
+#results .caption{background:#eff8f3}
+#results .caption svg{width:17px;height:17px;padding:2px;border-radius:50%;background:#16815a;color:#fff}
+#results .rule{background:var(--cream)}
+#results .rule:not(:first-child){margin-top:7px}
+#results .rule svg{width:19px;height:21px;margin-inline:-1px;color:#ee7105;fill:currentColor;stroke-width:1.7}
 .empty{border:none;color:var(--dim);padding:16px 6px}
 .foot{background:none;padding:10px 2px;color:var(--dim);border-top:1px solid var(--edge)}
 .caption,.group{padding-inline:var(--gutter)}
@@ -156,8 +158,8 @@ select{box-sizing:border-box;padding:8px 12px;min-height:44px;color:var(--ink);b
 .caption small{font-size:13px}
 .group{padding-block:9px;gap:9px}
 .caption+.group{border:0}
-.group b{font-weight:650}
-.chips span{font-size:15px;background:#f1f8f4;color:var(--green);border-radius:7px;padding:4px 8px}
+.group b{font-size:17px;font-weight:700;color:var(--ink)}
+.chips span{font-size:15px;background:#eff8f3;color:var(--ink);border-radius:7px;padding:4px 8px}
 .note{padding:0 2px 8px}
 .note a{color:var(--amber)}
 details{margin:0;border-top:1px solid var(--edge)}
@@ -186,8 +188,8 @@ dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
   :root{--gutter:11px}
   main{padding-inline:13px}
   main>header{min-height:48px;margin-bottom:4px}
-  .brand{font-size:18px;gap:6px}
-  .brand svg{width:31px;height:31px}
+  .brand{font-size:20px;gap:6px}
+  .brand .fruit{width:39px;height:39px}
   .brand small{font-size:12px;padding-left:6px}
   #refresh{padding-inline:7px}
   .hero{padding:13px 2px 9px}
@@ -196,7 +198,8 @@ dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
   .hero .score strong{font-size:38px}
   .hero #countdown{font-size:30px}
   .hero #countdown::after{width:71px;height:71px}
-  .row .when b,.row .tag{font-size:14px}
+  .row .when b{font-size:16px}
+  .row .tag{font-size:15px}
   .row .when small{font-size:12px}
   .row .number{font-size:13px;gap:3px}
   .row .number b,.row .number strong,.row.available .number strong{font-size:21px}
@@ -225,20 +228,20 @@ dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
 .shelter{padding:10px 0 5px}
 .orient{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--dim);font-size:12px;line-height:18px;padding:0 2px 4px}
 .orient>i{flex:1;height:1px;background:var(--edge)}
-.orient>span:first-child,.orient>span:last-child{font-weight:600}
+.orient>span:first-child,.orient>span:last-child{font-weight:650;color:var(--ink)}
 .legend{display:inline-flex;align-items:center;gap:5px}
 .openDot,.soonClock{display:inline-block;flex:none;border-radius:50%}
 .openDot{width:7px;height:7px;background:#12825b}
 .soonClock{position:relative;box-sizing:border-box;width:10px;height:10px;color:#c15707;border:1.5px solid currentColor}
 .soonClock::before{content:"";position:absolute;top:1.4px;left:calc(50% - .6px);width:2px;height:2.3px;border-left:1.2px solid currentColor;border-bottom:1.2px solid currentColor}
 #boxLine{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));direction:ltr;isolation:isolate}
-.place{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;min-height:44px;background:transparent;border-radius:6px;line-height:16px;font-size:clamp(12px,3.45vw,15px);font-weight:620;color:#52565e;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.place{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-width:0;min-height:44px;background:transparent;border-radius:6px;line-height:16px;font-size:clamp(12px,3.45vw,15px);font-weight:650;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
 .place::before{content:"";position:absolute;inset:1px 1px;background:#f3f4f6;border-radius:5px;z-index:-1}
 .place>span{display:flex;align-items:center;justify-content:center;gap:2px;height:10px}
 .place>span:empty::before{content:"";width:7px;height:2px;border-radius:2px;background:#c7cad0}
-.place.vacant{color:var(--green);font-weight:750}
+.place.vacant{color:var(--ink);font-weight:780}
 .place.vacant::before{background:#dff5ea;box-shadow:inset 0 0 0 1px #a3dfc4}
-.place.next{color:var(--amber);font-weight:750}
+.place.next{color:var(--ink);font-weight:780}
 .place.next::before{background:#fff1df;box-shadow:inset 0 0 0 1px #ffd2a1}
 .place.unread{color:#72757c;cursor:default;opacity:1}
 .place.unread::before{background:#fff;border:1px dashed #d5d6da}
@@ -250,19 +253,12 @@ dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
 <symbol id="reload" viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-1.6 7M21 4v6h-6"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke-width="2.5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13.9 1.6 3.7 13.4h7.2L9.5 22.5 20.3 10H13z"/></symbol>
 <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </defs></svg>
 <main>
-<header class="line"><div class="brand"><svg aria-hidden="true" viewBox="0 0 128 128">
-<rect rx="31" width="128" height="128" fill="#112f32"/>
-<path d="M66 32C68 18 81 12 98 17C92 31 80 36 66 32Z" fill="#9be8ae"/>
-<path d="M59 31C46 32 38 27 34 17C46 16 56 20 59 31Z" fill="#42cf91"/>
-<path d="M64 38C82 33 105 39 108 66C111 88 94 110 64 110C34 110 17 88 20 66C23 39 46 33 64 38Z" fill="#ffad42"/>
-<path d="M33 90C59 104 92 81 102 49C117 72 105 108 67 110C50 111 37 101 33 90Z" fill="#ff902a"/>
-<path d="M66 47L42 76Q40 79 44 79H59L54 99Q53 102 56 100L87 67Q89 64 85 64H68L73 47Q74 44 70 44Q68 44 66 47Z" fill="#112f32"/>
-</svg>
-橘园快查<small>电动自行车充电</small></div><button id="refresh" class="action"><svg><use href="#reload"/></svg>刷新</button></header><nav aria-label="查询范围">
+<header class="line"><div class="brand"><img src="./orange.png" class="fruit" width="44" height="44" alt="" decoding="async">橘满电<small>电动自行车充电</small></div><button id="refresh" class="action"><svg aria-hidden="true"><use href="#reload"/></svg>刷新</button></header><nav aria-label="查询范围">
 <a id="goBox" aria-current="page" role="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8L20 9h-8Z"/></svg>橘园直查</a>
 <a id="goCampus" href="./campus.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z M9 3v15 M15 6v15"/></svg>校区总览</a>
 </nav>
@@ -280,7 +276,7 @@ dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
  <div class="orient">
   <span>东侧</span><i></i>
   <span class="legend"><b class="openDot" aria-hidden="true"></b>有空口</span>
-  <span class="legend"><b class="soonClock" aria-hidden="true"></b>最早结束</span>
+  <span class="legend"><b class="soonClock" aria-hidden="true"></b>剩余最短</span>
   <i></i><span>西侧</span>
  </div>
  <div id="boxLine" role="group" aria-label="按现场位置查看电箱"></div>
@@ -293,5 +289,5 @@ dialog.fallback[open]{box-shadow:0 0 0 130vmax #17181b54}
 <details><summary>刷新时间与数据来源</summary><p id="about"></p><p>打开或切回页面自动查询。前台每 30 秒更新，后台暂停。点任一行可隐藏坏口，再点一次恢复。充电结束后可能还没拔线，请以现场为准。</p></details>
 </main>
 <dialog id="panel"><div class="line"><h2 id="panelTitle">管理插口</h2><button class="close" aria-label="关闭" id="close">✕</button></div><div id="content"></div><p id="manageTip" class="hint">点插口可在本机隐藏，再点一次恢复。</p></dialog>
-<script>(()=>{"use strict";const t=new TextEncoder,n=new TextDecoder("utf-8",{fatal:!0});function e(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),(t=>t.toString(16).padStart(2,"0"))).join("")}function o(n){const e=t.encode(n);return[e.length>>8,255&e.length,...e]}let r=null,a=0,s=0,i=0;function l(t){t.onopen=t.onmessage=t.onerror=t.onclose=null;try{1===t.readyState&&t.send(new Uint8Array([224,0]))}catch{}t.close()}function c(){clearTimeout(a);const t=r;r=null,t&&l(t)}function u(u,d,p,m,f=!1){return new Promise(((h,b)=>{const g="jy3/oVVQydG7gwWi3JtFB9aM5A",w=g+"/status/"+d,y=1===r?.readyState&&Date.now()<s,v=y?r:new WebSocket("wss://broker.emqx.io:8084/mqtt","mqtt");y?(clearTimeout(a),r=null):c(),v.binaryType="arraybuffer";const x=()=>(i=i%65535+1,[i>>8,255&i]),S=x();let T,k=new Uint8Array(0),C=!1,M=0,E=!1,L=!1;const D=t=>{clearTimeout(T),f||(T=setTimeout((()=>H("connection")),t))},A=(t,n)=>v.send(function(t,n){const e=[t];let o=n.length;do{const t=o%128;o=Math.floor(o/128),e.push(t+(o?128:0))}while(o);return new Uint8Array([...e,...n])}(t,n)),j=()=>H("timeout"),H=(t,n)=>{if(!C){if(C=!0,clearTimeout(T),p.removeEventListener("abort",j),v.onopen=v.onmessage=v.onerror=v.onclose=null,t||1!==v.readyState||"undefined"!=typeof document&&document.hidden)l(v);else try{A(162,[...x(),...o(w)]),r=v,s=Date.now()+45e3,v.onclose=v.onerror=()=>{r===v&&c()},a=setTimeout(c,45e3)}catch{l(v)}t?b(Error(t)):h(n)}};function N(){L||C||(L=!0,A(48,[...o(g+"/ask"),...t.encode((m?"p:":"")+d)]))}function U(){try{if(y||A(16,[...o("MQTT"),4,2,0,90,...o("jyw"+e().slice(0,19))]),f&&!y)return;A(130,[...S,...o(w),0]),f||N()}catch{H("connection")}}function q(t,e){if(32===t)return 2!==e.length||0!==e[1]?void H("connection"):void(f&&!y&&A(130,[...S,...o(w),0]));if(144===t&&e[0]===S[0]&&e[1]===S[1])return 0!==e[2]?void H("connection"):(D(5200),void N());if(48!==t||e.length<3)return;const r=(e[0]<<8)+e[1];r+2>=e.length||n.decode(e.subarray(2,r+2))!==w||(++M>6?H("invalid"):async function(t,e,o){if(t.length<=64||t.length>32768)return;const r=t.subarray(64);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},o,t.subarray(0,64),r))return;const a=JSON.parse(n.decode(r));return a.id!==e||!Number.isSafeInteger(a.now)||Math.abs(Date.now()-a.now)>6e4?void 0:!0===a.partial?{partial:!0,report:a.report}:a.report}(e.subarray(2+r),d,u).then((t=>{C||void 0===t||(null!==t?!0!==t.partial?H(null,t):!E&&m&&(E=!0,D(8400),m(t.report)):H("source"))})).catch((()=>H("invalid"))))}p.addEventListener("abort",j,{once:!0}),p.aborted?j():(D(y?1500:3900),v.onerror=v.onclose=()=>H("connection"),v.onmessage=({data:t})=>{if(!(t instanceof ArrayBuffer)||t.byteLength+k.length>65536)return void H("invalid");const n=new Uint8Array(t),e=new Uint8Array(n.length+k.length);e.set(k),e.set(n,k.length),k=e;try{for(;k.length>=2&&!C;){let t,n=0,e=1,o=1;do{if(o>4)throw Error("size");if(o>=k.length)return;t=k[o++],n+=(127&t)*e,e*=128}while(128&t);if(n>34e3)throw Error("size");if(k.length<o+n)return;q(k[0],k.subarray(o,o+n)),k=k.slice(o+n)}}catch{H("invalid")}},y?U():v.onopen=U)}))}"undefined"!=typeof window&&(window.addEventListener("pagehide",c),window.addEventListener("offline",c),document.addEventListener("visibilitychange",(()=>{!document.hidden&&r&&Date.now()>=s&&c()})));const d=t=>document.getElementById(t),p="excluded-v1";let m=new Set;try{m=new Set(JSON.parse(localStorage.getItem(p)||"[]"))}catch(t){}const f=t=>String(t).padStart(2,"0");function h(t,n=!1){const e=new Date(t+288e5);return f(e.getUTCHours())+":"+f(e.getUTCMinutes())+(n?":"+f(e.getUTCSeconds()):"")}function b(t){const n=Math.max(0,Math.ceil((t-Date.now())/1e3)),e=Math.floor(n/3600);return f(e)+":"+f(Math.floor(n/60)%60)+":"+f(n%60)}let g="",w=null,y=0,v=!1,x=!1,S=Date.now(),T=!1;const k=[23,24,25,26,27,28,29,30,31,32,33,34,35,36].map((t=>({num:t,size:10}))),C=[36,35,23,24,25,26,27,28,29,30,31,32,33,34];let M="";const E=(t,n)=>"橘园北侧/"+t+"/"+n;let L="port",D=null,A="",j="";try{"box"===JSON.parse(localStorage.getItem("layout-2"))&&(L="box")}catch{}d("about").textContent="上方电箱按现场位置排列，左东右西，下方是北。点箱号可查看该箱全部插口。空闲口排在前面，充电中的插口按设备预计结束时间从早到晚排列。倒计时结束后还要等设备确认空闲。",d("origin").textContent="设备直查 · 公网版",d("summary").textContent=k.length+" 台电箱 · "+k.reduce(((t,n)=>t+n.size),0)+" 个插口",d("location").textContent=1===k.length?"橘园北侧 · "+k[0].num+" 号箱":"橘园北侧车棚";const H=()=>w&&Date.now()-w.stamp<6e4&&w.stamp<=Date.now()+3e4;function N(t,n,e){return'<button class="row '+(e?"busy":"available")+'" data-box="'+t+'"><span class="number"><b>'+t+'</b>号箱</span><span class="number"><strong>'+n+"</strong>口</span>"+(e?'<span class="when"><b>剩 '+b(e)+"</b><small>"+function(t){const n=t=>Math.floor((t+288e5)/864e5),e=n(t)-n(Date.now());return(e<=0?"":1===e?"明天 ":e+" 天后 ")+h(t)}(e)+" 结束</small></span>":'<span class="tag"><svg aria-hidden="true"><use href="#check"/></svg>空闲</span>')+"</button>"}function U(t,n,e=!0){return'<button class="group" data-box="'+t+'"><b>'+t+' 号箱</b><span class="chips">'+n.map((t=>"<span"+(e?"":' style="background:var(--muted);color:var(--dim)"')+">"+t+"口</span>")).join("")+'</span><svg><use href="#chev"/></svg></button>'}function q(t){L=t;try{localStorage.setItem("layout-2",JSON.stringify(L))}catch{}I()}function J(t,n){const e=new Map(n?.free.map((t=>[t.num,t.ids]))||[]),o=w?.partial?null:n?.soon[0],r=C.map((n=>{const r=t?.some((t=>t.num===n)),a=e.get(n),s=o?.num===n,i=[n+" 号箱"];r?a?i.push(a.join("、")+" 口空闲"):i.push("无可推荐空口"):i.push(t&&!w?.partial||!v?"暂无数据":"查询中"),s&&i.push(o.id+" 口预计最早结束");const l=(a?'<b class="openDot"></b>':"")+(s?'<b class="soonClock"></b>':"");return'<button type="button" class="place '+(r?a?"vacant":s?"next":"":"unread")+'" data-box="'+n+'" aria-label="'+i.join("，")+'" aria-haspopup="dialog"'+(r?"":" disabled")+">"+n+'<span aria-hidden="true">'+l+"</span></button>"})).join("");if(M!==r){const t=document.activeElement,n=t?.parentElement===d("boxLine")?t.dataset.box:null;d("boxLine").innerHTML=r,M=r,n&&d("boxLine").querySelector('[data-box="'+n+'"]')?.focus({preventScroll:!0})}}function I(){if(d("byPort").setAttribute("aria-pressed",String("port"===L)),d("byBox").setAttribute("aria-pressed",String("box"===L)),!H())return J(null,null),d("stat").innerHTML="<strong>—</strong><span>空闲口</span>",d("results").innerHTML='<div class="empty">'+(v?"正在查询橘园北侧的电箱…":g||"暂时无法读取设备状态，请刷新重试")+"</div>",A="",j="",d("warning").textContent="",d("excluded").textContent="故障及未知插口不参与推荐",d("all").disabled=!0,d("other").hidden=!0,d("stamp").textContent=w?"状态已过期":"",void(d("panel").open&&d("panel").close());const t=Date.now(),n=w.boxes.map((t=>({num:t.num,ports:t.ports.filter((n=>!m.has(E(t.num,n.id))))}))),e=function(t,n){const e={free:[],soon:[],fault:0,unknown:0,untimed:0};for(const{num:o,ports:r}of t){const t=[];for(const{id:a,status:s,end:i}of r)"free"===s?t.push(a):"fault"===s?e.fault++:"busy"!==s?e.unknown++:Number.isFinite(i)&&i>n?e.soon.push({num:o,id:a,end:i}):e.untimed++;t.length&&e.free.push({num:o,ids:t.sort(((t,n)=>t-n))})}return e.free.sort(((t,n)=>t.num-n.num)),e.soon.sort(((t,n)=>t.end-n.end||t.num-n.num||t.id-n.id)),e}(n,t);J(n,e);const o=new Set(e.free.map((t=>t.num))),r="port"===L?e.soon:e.soon.filter((t=>!o.has(t.num)&&(o.add(t.num),!0))),a=w.failed.length?w.failed.join("、")+" 号箱暂时无法读取，已从本次结果排除。":"";d("warning").textContent!==a&&(d("warning").textContent=a);const s=e.free.reduce(((t,n)=>t+n.ids.length),0),i=n.reduce(((t,n,e)=>t+w.boxes[e].ports.length-n.ports.length),0);d("all").disabled=!!w.partial;const l="<strong>"+(w.partial&&!s?"—":s)+"</strong><span>"+(w.partial?"已查空口":"空闲口")+"</span>";d("stat").innerHTML!==l&&(d("stat").innerHTML=l);let c=("port"===L?'<div class="head"><span>电箱</span><span>插口</span><span>状态</span></div>':'<div class="caption">空闲插口<small>按箱号排列</small></div>')+(e.free.map((t=>"box"===L?U(t.num,t.ids):t.ids.map((n=>N(t.num,n,null))).join(""))).join("")||(w.partial?"":'<div class="empty">暂无可推荐的空闲口</div>'));r.length&&(c+='<div class="rule">'+(w.partial?"已查电箱 · 其余查询中":"box"===L?"暂无空闲 · 每箱列出最早结束的口":s?"充电中 · 预计最早结束优先":"预计最先结束 · "+r[0].num+" 号箱 "+r[0].id+" 口")+"</div>"+r.map((t=>N(t.num,t.id,t.end))).join(""));const u=c.replace(/剩 \d+:\d\d:\d\d/g,"剩");if(A===u&&d("results").querySelectorAll?j!==c&&d("results").querySelectorAll(".when b").forEach(((t,n)=>t.textContent="剩 "+b(r[n].end))):(d("results").innerHTML=c,A=u),j=c,d("other").hidden=!e.untimed,e.untimed){d("more").textContent="占用中 · "+e.untimed+" 个口暂无结束时间";const o=n.map((n=>{const e=n.ports.filter((n=>"busy"===n.status&&!(n.end>t))).map((t=>t.id));return e.length?U(n.num,e,!1):""})).join("");d("unsorted").innerHTML!==o&&(d("unsorted").innerHTML=o)}d("excluded").textContent=["已排除 "+e.fault+" 个故障口",e.unknown?"状态未知 "+e.unknown+" 个":"",i?"手动隐藏 "+i+" 个":""].filter(Boolean).join(" · "),d("stamp").textContent="设备数据 "+h(w.stamp,!0),d("panel").open&&O(D)}function O(t){if(!H())return;const n=w.boxes.find((n=>n.num===t));D=n?t:null,d("panelTitle").textContent=n?t+" 号箱 · 橘园北侧":"全部电箱";const e=C.indexOf(t),o=e<C.length/2,r=e<0?"":"从"+(o?"东":"西")+"侧数第 "+(o?e+1:C.length-e)+" 台。";d("manageTip").textContent=n?r+"点插口可在本机隐藏，再点一次恢复。系统标记的故障口自动排除。":"点箱号查看插口。标色的电箱有可推荐的空闲口。";const a=n?'<div class="sockets">'+n.ports.map((n=>{const e=m.has(E(t,n.id))?"off":n.status;return'<button class="socket '+e+'" data-id="'+n.id+'"><b>'+n.id+"</b>"+{off:"已隐藏",free:"空闲",busy:n.end>Date.now()?h(n.end):"使用中",fault:"故障",unknown:"未知"}[e]+"</button>"})).join("")+"</div>":'<div class="wrap">'+k.map((({num:t})=>{const n=w.boxes.find((n=>n.num===t));if(!n)return"<button disabled>"+t+" 号箱<small>未读到</small></button>";const e=n.ports.some((n=>"free"===n.status&&!m.has(E(t,n.id))));return'<button data-box="'+t+'" class="'+(e?"ok":"")+'">'+t+" 号箱</button>"})).join("")+"</div>";d("content").innerHTML!==a&&(d("content").innerHTML=a),d("panel").open||d("panel").showModal()}function P(t){const n=t.target.closest("[data-box]");n&&O(Number(n.dataset.box))}function B({num:t,size:n},e){if(!e||!Array.isArray(e.ports)||e.ports.length!==n||!Number.isFinite(e.stamp)||Date.now()-e.stamp>=6e4||e.stamp>Date.now()+3e4)throw Error("invalid");const o=new Set,r=e.ports.map((t=>{if(!Number.isInteger(t.id)||t.id<1||t.id>n||o.has(t.id))throw Error("socket");o.add(t.id);const r=["free","busy","fault"].includes(t.status)?t.status:"unknown",a="busy"===r&&Number.isFinite(t.end)&&t.end>e.stamp&&t.end<e.stamp+864e6?t.end:null;return{id:t.id,status:r,end:a}})).sort(((t,n)=>t.id-n.id));return{num:t,stamp:e.stamp,ports:r}}function F(){const t=Math.max(0,Math.ceil((y+3e4-Date.now())/1e3));d("timer").textContent=t+" 秒后刷新",I()}function z(t,n){if(!Array.isArray(t?.boxes)||t.boxes.length>k.length)throw Error("invalid response");const e=[],o=[];for(const n of k){const r=t.boxes.filter((t=>t?.num===n.num));try{if(1!==r.length)throw Error("missing or duplicate");e.push(B(n,r[0]))}catch{o.push(n.num)}}if(!e.length)throw Error("no stations");return{boxes:e,failed:n?[]:o,stamp:Math.min(...e.map((t=>t.stamp))),partial:n}}function V(t){if(v&&!H())try{w=z(t,!0),d("checked").textContent="查询中 "+w.boxes.length+"/"+k.length+" 台",I()}catch{}}async function R(){if(!v){v=!0,y=Date.now(),d("refresh").disabled=!0,d("checked").textContent="正在查询…",F();try{const t=await async function(t){const n=await crypto.subtle.importKey("raw",Uint8Array.from(atob("BKFVUMnRu4MFotybRQfWjORNbTF+gO/H3dV8T+8cSfzUPPbdXpPGYEwlSqJ/YJ0jEJ234LtTmuYpqRq9/noGtlo="),(t=>t.charCodeAt(0))),{name:"ECDSA",namedCurve:"P-256"},!1,["verify"]),o=new AbortController,r=setTimeout((()=>o.abort()),18e3);try{for(let r=0;;r++)try{return await u(n,e(),o.signal,t,r>0)}catch(t){if("connection"!==t.message||r||o.signal.aborted)throw t;await new Promise((t=>setTimeout(t,180)))}}finally{clearTimeout(r)}}(H()?void 0:V);w=z(t,!1),d("checked").textContent=w.failed.length?"已读取 "+w.boxes.length+"/"+k.length+" 台":"已查询 "+h(Date.now(),!0)}catch(t){w=null,g="source"===t.message?"设备暂时没有返回状态，请稍后再试":"暂时连不上查询服务，请换个网络或稍后刷新。",d("checked").textContent="查询失败",d("warning").innerHTML=""}finally{v=!1,d("refresh").disabled=!1,F(),T&&(T=!1,x||document.hidden||R())}}}function W(){x=!0}function G(){if(document.hidden)return;if(!x&&Date.now()-S<750)return;const t=x;x=!1,S=Date.now(),v?t&&(T=!0):R()}d("byPort").onclick=()=>q("port"),d("byBox").onclick=()=>q("box"),d("all").onclick=()=>O(null),d("close").onclick=()=>d("panel").close(),d("boxLine").onclick=d("results").onclick=d("unsorted").onclick=P,d("content").onclick=t=>{const n=t.target.closest("[data-id]");if(!n)return P(t);const e=E(D,n.dataset.id);m.has(e)?m.delete(e):m.add(e);try{localStorage.setItem(p,JSON.stringify([...m]))}catch(t){d("warning").textContent="隐藏设置仅本次有效"}I()},d("refresh").onclick=R,document.addEventListener("visibilitychange",(()=>document.hidden?W():G())),window.addEventListener("pagehide",W),window.addEventListener("pageshow",(t=>{t.persisted&&G()})),window.addEventListener("focus",G),window.addEventListener("online",(()=>{document.hidden||R()})),setInterval((()=>{document.hidden||x||(!v&&Date.now()-y>=3e4?R():F())}),1e3),R(),"serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch((()=>{}))})();</script>
+<script>(()=>{"use strict";const t=new TextEncoder,n=new TextDecoder("utf-8",{fatal:!0});function e(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),(t=>t.toString(16).padStart(2,"0"))).join("")}function o(n){const e=t.encode(n);return[e.length>>8,255&e.length,...e]}let r=null,a=0,s=0,i=0;function c(t){t.onopen=t.onmessage=t.onerror=t.onclose=null;try{1===t.readyState&&t.send(new Uint8Array([224,0]))}catch{}t.close()}function l(){clearTimeout(a);const t=r;r=null,t&&c(t)}function u(u,d,p,m,f=!1){return new Promise(((h,b)=>{const g="jy3/oVVQydG7gwWi3JtFB9aM5A",w=g+"/status/"+d,y=1===r?.readyState&&Date.now()<s,v=y?r:new WebSocket("wss://broker.emqx.io:8084/mqtt","mqtt");y?(clearTimeout(a),r=null):l(),v.binaryType="arraybuffer";const x=()=>(i=i%65535+1,[i>>8,255&i]),S=x();let T,k=new Uint8Array(0),C=!1,M=0,E=!1,L=!1;const D=t=>{clearTimeout(T),f||(T=setTimeout((()=>H("connection")),t))},A=(t,n)=>v.send(function(t,n){const e=[t];let o=n.length;do{const t=o%128;o=Math.floor(o/128),e.push(t+(o?128:0))}while(o);return new Uint8Array([...e,...n])}(t,n)),j=()=>H("timeout"),H=(t,n)=>{if(!C){if(C=!0,clearTimeout(T),p.removeEventListener("abort",j),v.onopen=v.onmessage=v.onerror=v.onclose=null,t||1!==v.readyState||"undefined"!=typeof document&&document.hidden)c(v);else try{A(162,[...x(),...o(w)]),r=v,s=Date.now()+45e3,v.onclose=v.onerror=()=>{r===v&&l()},a=setTimeout(l,45e3)}catch{c(v)}t?b(Error(t)):h(n)}};function N(){L||C||(L=!0,A(48,[...o(g+"/ask"),...t.encode((m?"p:":"")+d)]))}function U(){try{if(y||A(16,[...o("MQTT"),4,2,0,90,...o("jyw"+e().slice(0,19))]),f&&!y)return;A(130,[...S,...o(w),0]),f||N()}catch{H("connection")}}function q(t,e){if(32===t)return 2!==e.length||0!==e[1]?void H("connection"):void(f&&!y&&A(130,[...S,...o(w),0]));if(144===t&&e[0]===S[0]&&e[1]===S[1])return 0!==e[2]?void H("connection"):(D(5200),void N());if(48!==t||e.length<3)return;const r=(e[0]<<8)+e[1];r+2>=e.length||n.decode(e.subarray(2,r+2))!==w||(++M>6?H("invalid"):async function(t,e,o){if(t.length<=64||t.length>32768)return;const r=t.subarray(64);if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},o,t.subarray(0,64),r))return;const a=JSON.parse(n.decode(r));return a.id!==e||!Number.isSafeInteger(a.now)||Math.abs(Date.now()-a.now)>6e4?void 0:!0===a.partial?{partial:!0,report:a.report}:a.report}(e.subarray(2+r),d,u).then((t=>{C||void 0===t||(null!==t?!0!==t.partial?H(null,t):!E&&m&&(E=!0,D(8400),m(t.report)):H("source"))})).catch((()=>H("invalid"))))}p.addEventListener("abort",j,{once:!0}),p.aborted?j():(D(y?1500:3900),v.onerror=v.onclose=()=>H("connection"),v.onmessage=({data:t})=>{if(!(t instanceof ArrayBuffer)||t.byteLength+k.length>65536)return void H("invalid");const n=new Uint8Array(t),e=new Uint8Array(n.length+k.length);e.set(k),e.set(n,k.length),k=e;try{for(;k.length>=2&&!C;){let t,n=0,e=1,o=1;do{if(o>4)throw Error("size");if(o>=k.length)return;t=k[o++],n+=(127&t)*e,e*=128}while(128&t);if(n>34e3)throw Error("size");if(k.length<o+n)return;q(k[0],k.subarray(o,o+n)),k=k.slice(o+n)}}catch{H("invalid")}},y?U():v.onopen=U)}))}"undefined"!=typeof window&&(window.addEventListener("pagehide",l),window.addEventListener("offline",l),document.addEventListener("visibilitychange",(()=>{!document.hidden&&r&&Date.now()>=s&&l()})));const d=t=>document.getElementById(t),p="excluded-v1";let m=new Set;try{m=new Set(JSON.parse(localStorage.getItem(p)||"[]"))}catch(t){}const f=t=>String(t).padStart(2,"0");function h(t,n=!1){const e=new Date(t+288e5);return f(e.getUTCHours())+":"+f(e.getUTCMinutes())+(n?":"+f(e.getUTCSeconds()):"")}function b(t){const n=Math.max(0,Math.ceil((t-Date.now())/1e3)),e=Math.floor(n/3600);return f(e)+":"+f(Math.floor(n/60)%60)+":"+f(n%60)}let g="",w=null,y=0,v=!1,x=!1,S=Date.now(),T=!1;const k=[23,24,25,26,27,28,29,30,31,32,33,34,35,36].map((t=>({num:t,size:10}))),C=[36,35,23,24,25,26,27,28,29,30,31,32,33,34];let M="";const E=(t,n)=>"橘园北侧/"+t+"/"+n;let L="port",D=null,A="",j="";try{"box"===JSON.parse(localStorage.getItem("layout-2"))&&(L="box")}catch{}d("about").textContent="上方电箱按现场位置排列，左东右西，下方是北。点箱号可查看全部插口。充电中的插口按剩余时间从短到长排列。按电箱查看时，满箱只列最先结束的一个口。倒计时结束后还要等设备确认空闲。",d("origin").textContent="设备直查 · 公网版",d("summary").textContent=k.length+" 台电箱 · "+k.reduce(((t,n)=>t+n.size),0)+" 个插口",d("location").textContent=1===k.length?"橘园北侧 · "+k[0].num+" 号箱":"橘园北侧车棚";const H=()=>w&&Date.now()-w.stamp<6e4&&w.stamp<=Date.now()+3e4;function N(t,n,e){return'<button class="row '+(e?"busy":"available")+'" data-box="'+t+'"><span class="number"><b>'+t+'</b>号箱</span><span class="number"><strong>'+n+"</strong>口</span>"+(e?'<span class="when"><b>剩 '+b(e)+"</b><small>"+function(t){const n=t=>Math.floor((t+288e5)/864e5),e=n(t)-n(Date.now());return(e<=0?"":1===e?"明天 ":e+" 天后 ")+h(t)}(e)+" 结束</small></span>":'<span class="tag"><svg aria-hidden="true"><use href="#check"/></svg>空闲</span>')+"</button>"}function U(t,n,e=!0){return'<button class="group" data-box="'+t+'"><b>'+t+' 号箱</b><span class="chips">'+n.map((t=>"<span"+(e?"":' style="background:var(--muted);color:var(--dim)"')+">"+t+"口</span>")).join("")+'</span><svg><use href="#chev"/></svg></button>'}function q(t){L=t;try{localStorage.setItem("layout-2",JSON.stringify(L))}catch{}I()}function J(t,n){const e=new Map(n?.free.map((t=>[t.num,t.ids]))||[]),o=w?.partial?null:n?.soon[0],r=C.map((n=>{const r=t?.some((t=>t.num===n)),a=e.get(n),s=o?.num===n,i=[n+" 号箱"];r?a?i.push(a.join("、")+" 口空闲"):i.push("无可推荐空口"):i.push(t&&!w?.partial||!v?"暂无数据":"查询中"),s&&i.push(o.id+" 口剩余时间最短");const c=(a?'<b class="openDot"></b>':"")+(s?'<b class="soonClock"></b>':"");return'<button type="button" class="place '+(r?a?"vacant":s?"next":"":"unread")+'" data-box="'+n+'" aria-label="'+i.join("，")+'" aria-haspopup="dialog"'+(r?"":" disabled")+">"+n+'<span aria-hidden="true">'+c+"</span></button>"})).join("");if(M!==r){const t=document.activeElement,n=t?.parentElement===d("boxLine")?t.dataset.box:null;d("boxLine").innerHTML=r,M=r,n&&d("boxLine").querySelector('[data-box="'+n+'"]')?.focus({preventScroll:!0})}}function I(){if(d("byPort").setAttribute("aria-pressed",String("port"===L)),d("byBox").setAttribute("aria-pressed",String("box"===L)),!H())return J(null,null),d("stat").innerHTML="<strong>—</strong><span>空闲口</span>",d("results").innerHTML='<div class="empty">'+(v?"正在查询橘园北侧的电箱…":g||"暂时无法读取设备状态，请刷新重试")+"</div>",A="",j="",d("warning").textContent="",d("excluded").textContent="故障及未知插口不参与推荐",d("all").disabled=!0,d("other").hidden=!0,d("stamp").textContent=w?"状态已过期":"",void(d("panel").open&&d("panel").close());const t=Date.now(),n=w.boxes.map((t=>({num:t.num,ports:t.ports.filter((n=>!m.has(E(t.num,n.id))))}))),e=function(t,n){const e={free:[],soon:[],fault:0,unknown:0,untimed:0};for(const{num:o,ports:r}of t){const t=[];for(const{id:a,status:s,end:i}of r)"free"===s?t.push(a):"fault"===s?e.fault++:"busy"!==s?e.unknown++:Number.isFinite(i)&&i>n?e.soon.push({num:o,id:a,end:i}):e.untimed++;t.length&&e.free.push({num:o,ids:t.sort(((t,n)=>t-n))})}return e.free.sort(((t,n)=>t.num-n.num)),e.soon.sort(((t,n)=>t.end-n.end||t.num-n.num||t.id-n.id)),e}(n,t);J(n,e);const o=new Set(e.free.map((t=>t.num))),r="port"===L?e.soon:e.soon.filter((t=>!o.has(t.num)&&(o.add(t.num),!0))),a=w.failed.length?w.failed.join("、")+" 号箱暂时无法读取，已从本次结果排除。":"";d("warning").textContent!==a&&(d("warning").textContent=a);const s=e.free.reduce(((t,n)=>t+n.ids.length),0),i=n.reduce(((t,n,e)=>t+w.boxes[e].ports.length-n.ports.length),0);d("all").disabled=!!w.partial;const c="<strong>"+(w.partial&&!s?"—":s)+"</strong><span>"+(w.partial?"已查空口":"空闲口")+"</span>";d("stat").innerHTML!==c&&(d("stat").innerHTML=c);let l="";s&&(l='<h2 class="caption"><svg aria-hidden="true"><use href="#check"/></svg>空闲插口</h2>',l+=e.free.map((t=>"box"===L?U(t.num,t.ids):t.ids.map((n=>N(t.num,n,null))).join(""))).join("")),r.length&&(l+='<h2 class="rule"><svg aria-hidden="true"><use href="#bolt"/></svg>充电中</h2>',l+=r.map((t=>N(t.num,t.id,t.end))).join("")),l||(l='<div class="empty">'+(w.partial?"正在查询其他电箱…":"暂无可推荐的空闲口或结束时间")+"</div>");const u=l.replace(/剩 \d+:\d\d:\d\d/g,"剩");if(A===u&&d("results").querySelectorAll?j!==l&&d("results").querySelectorAll(".when b").forEach(((t,n)=>t.textContent="剩 "+b(r[n].end))):(d("results").innerHTML=l,A=u),j=l,d("other").hidden=!e.untimed,e.untimed){d("more").textContent="占用中 · "+e.untimed+" 个口暂无结束时间";const o=n.map((n=>{const e=n.ports.filter((n=>"busy"===n.status&&!(n.end>t))).map((t=>t.id));return e.length?U(n.num,e,!1):""})).join("");d("unsorted").innerHTML!==o&&(d("unsorted").innerHTML=o)}d("excluded").textContent=["已排除 "+e.fault+" 个故障口",e.unknown?"状态未知 "+e.unknown+" 个":"",i?"手动隐藏 "+i+" 个":""].filter(Boolean).join(" · "),d("stamp").textContent="设备数据 "+h(w.stamp,!0),d("panel").open&&O(D)}function O(t){if(!H())return;const n=w.boxes.find((n=>n.num===t));D=n?t:null,d("panelTitle").textContent=n?t+" 号箱 · 橘园北侧":"全部电箱";const e=C.indexOf(t),o=e<C.length/2,r=e<0?"":"从"+(o?"东":"西")+"侧数第 "+(o?e+1:C.length-e)+" 台。";d("manageTip").textContent=n?r+"点插口可在本机隐藏，再点一次恢复。系统标记的故障口自动排除。":"点箱号查看插口。标色的电箱有可推荐的空闲口。";const a=n?'<div class="sockets">'+n.ports.map((n=>{const e=m.has(E(t,n.id))?"off":n.status;return'<button class="socket '+e+'" data-id="'+n.id+'"><b>'+n.id+"</b>"+{off:"已隐藏",free:"空闲",busy:n.end>Date.now()?h(n.end):"使用中",fault:"故障",unknown:"未知"}[e]+"</button>"})).join("")+"</div>":'<div class="wrap">'+k.map((({num:t})=>{const n=w.boxes.find((n=>n.num===t));if(!n)return"<button disabled>"+t+" 号箱<small>未读到</small></button>";const e=n.ports.some((n=>"free"===n.status&&!m.has(E(t,n.id))));return'<button data-box="'+t+'" class="'+(e?"ok":"")+'">'+t+" 号箱</button>"})).join("")+"</div>";d("content").innerHTML!==a&&(d("content").innerHTML=a),d("panel").open||d("panel").showModal()}function P(t){const n=t.target.closest("[data-box]");n&&O(Number(n.dataset.box))}function B({num:t,size:n},e){if(!e||!Array.isArray(e.ports)||e.ports.length!==n||!Number.isFinite(e.stamp)||Date.now()-e.stamp>=6e4||e.stamp>Date.now()+3e4)throw Error("invalid");const o=new Set,r=e.ports.map((t=>{if(!Number.isInteger(t.id)||t.id<1||t.id>n||o.has(t.id))throw Error("socket");o.add(t.id);const r=["free","busy","fault"].includes(t.status)?t.status:"unknown",a="busy"===r&&Number.isFinite(t.end)&&t.end>e.stamp&&t.end<e.stamp+864e6?t.end:null;return{id:t.id,status:r,end:a}})).sort(((t,n)=>t.id-n.id));return{num:t,stamp:e.stamp,ports:r}}function F(){const t=Math.max(0,Math.ceil((y+3e4-Date.now())/1e3));d("timer").textContent=t+" 秒后刷新",I()}function z(t,n){if(!Array.isArray(t?.boxes)||t.boxes.length>k.length)throw Error("invalid response");const e=[],o=[];for(const n of k){const r=t.boxes.filter((t=>t?.num===n.num));try{if(1!==r.length)throw Error("missing or duplicate");e.push(B(n,r[0]))}catch{o.push(n.num)}}if(!e.length)throw Error("no stations");return{boxes:e,failed:n?[]:o,stamp:Math.min(...e.map((t=>t.stamp))),partial:n}}function V(t){if(v&&!H())try{w=z(t,!0),d("checked").textContent="查询中 "+w.boxes.length+"/"+k.length+" 台",I()}catch{}}async function R(){if(!v){v=!0,y=Date.now(),d("refresh").disabled=!0,d("checked").textContent="正在查询…",F();try{const t=await async function(t){const n=await crypto.subtle.importKey("raw",Uint8Array.from(atob("BKFVUMnRu4MFotybRQfWjORNbTF+gO/H3dV8T+8cSfzUPPbdXpPGYEwlSqJ/YJ0jEJ234LtTmuYpqRq9/noGtlo="),(t=>t.charCodeAt(0))),{name:"ECDSA",namedCurve:"P-256"},!1,["verify"]),o=new AbortController,r=setTimeout((()=>o.abort()),18e3);try{for(let r=0;;r++)try{return await u(n,e(),o.signal,t,r>0)}catch(t){if("connection"!==t.message||r||o.signal.aborted)throw t;await new Promise((t=>setTimeout(t,180)))}}finally{clearTimeout(r)}}(H()?void 0:V);w=z(t,!1),d("checked").textContent=w.failed.length?"已读取 "+w.boxes.length+"/"+k.length+" 台":"已查询 "+h(Date.now(),!0)}catch(t){w=null,g="source"===t.message?"设备暂时没有返回状态，请稍后再试":"暂时连不上查询服务，请换个网络或稍后刷新。",d("checked").textContent="查询失败",d("warning").innerHTML=""}finally{v=!1,d("refresh").disabled=!1,F(),T&&(T=!1,x||document.hidden||R())}}}function W(){x=!0}function G(){if(document.hidden)return;if(!x&&Date.now()-S<750)return;const t=x;x=!1,S=Date.now(),v?t&&(T=!0):R()}d("byPort").onclick=()=>q("port"),d("byBox").onclick=()=>q("box"),d("all").onclick=()=>O(null),d("close").onclick=()=>d("panel").close(),d("boxLine").onclick=d("results").onclick=d("unsorted").onclick=P,d("content").onclick=t=>{const n=t.target.closest("[data-id]");if(!n)return P(t);const e=E(D,n.dataset.id);m.has(e)?m.delete(e):m.add(e);try{localStorage.setItem(p,JSON.stringify([...m]))}catch(t){d("warning").textContent="隐藏设置仅本次有效"}I()},d("refresh").onclick=R,document.addEventListener("visibilitychange",(()=>document.hidden?W():G())),window.addEventListener("pagehide",W),window.addEventListener("pageshow",(t=>{t.persisted&&G()})),window.addEventListener("focus",G),window.addEventListener("online",(()=>{document.hidden||R()})),setInterval((()=>{document.hidden||x||(!v&&Date.now()-y>=3e4?R():F())}),1e3),R(),"serviceWorker"in navigator&&navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch((()=>{}))})();</script>
 </body></html>
